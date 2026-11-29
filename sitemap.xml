@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://blog.pingchun.me/about/</loc>
+    
+    <lastmod>2026-11-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.pingchun.me/slay-the-spire-2-ai-a10/</loc>
     
     <lastmod>2026-11-28</lastmod>
@@ -14,15 +23,6 @@
     <loc>https://blog.pingchun.me/series/</loc>
     
     <lastmod>2026-11-28</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.pingchun.me/about/</loc>
-    
-    <lastmod>2026-11-27</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
