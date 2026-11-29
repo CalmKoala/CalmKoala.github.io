@@ -1,25 +1,45 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const enable = true;
+        const def = "auto";
+        let t = def === 'dark' ? 'dark' : 'light';
+        if (enable) {
+          const saved = localStorage.getItem('ck-theme');
+          if (saved === 'dark' || saved === 'light') t = saved;
+          else if (def === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  
+  <title>LilyScore：我把 PDF 樂譜和伴奏放進同一個 App | CalmKoala</title>
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
+  <meta name="keywords" content="Side Project, Android">
+  
+  
+  <meta name="follow.it-verification-code" content="K1Pl2yAYjgGPDb8P5tUf">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
-  <link rel="mask-icon" href="/images/koala-mono.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.pingchun.me","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":true,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
-
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="mask-icon" href="/images/koala-mono.svg" color="#2a645b">
+  <link rel="alternate" type="application/atom+xml" title="CalmKoala" href="/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="/lilyscore-launch/index.md">
+  
+  <link rel="canonical" href="https://blog.pingchun.me/lilyscore-launch/">
+  
+  
     <meta name="description" content="LilyScore 是 Android 樂譜練習 App，讓同一份 PDF 樂譜關聯多個示範或伴奏音檔，看譜時就能切換、變速與循環播放。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LilyScore：我把 PDF 樂譜和伴奏放進同一個 App">
@@ -35,288 +55,136 @@
 <meta property="article:tag" content="Side Project">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://blog.pingchun.me/og/lilyscore-launch.png">
-
-
-<link rel="canonical" href="https://blog.pingchun.me/lilyscore-launch/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://blog.pingchun.me/lilyscore-launch/","path":"/lilyscore-launch/","title":"LilyScore：我把 PDF 樂譜和伴奏放進同一個 App"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>LilyScore：我把 PDF 樂譜和伴奏放進同一個 App | CalmKoala</title>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"LilyScore：我把 PDF 樂譜和伴奏放進同一個 App","url":"https://blog.pingchun.me/lilyscore-launch/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/lilyscore-launch/"},"description":"LilyScore 是 Android 樂譜練習 App，讓同一份 PDF 樂譜關聯多個示範或伴奏音檔，看譜時就能切換、變速與循環播放。","datePublished":"2026-08-22T00:00:00.000Z","dateModified":"2026-08-22T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/lilyscore-launch.png","keywords":["Side Project","Android"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CalmKoala","item":"https://blog.pingchun.me/"},{"@type":"ListItem","position":2,"name":"個人專案","item":"https://blog.pingchun.me/categories/個人專案/"},{"@type":"ListItem","position":3,"name":"LilyScore：我把 PDF 樂譜和伴奏放進同一個 App","item":"https://blog.pingchun.me/lilyscore-launch/"}]}</script>
+  
+  <link rel="stylesheet" href="/css/calmkoala.css">
+  
+  <style>:root{--ck-font-size:16px;--ck-prose-size:1.02rem;--ck-line-height:1.85;--ck-shell-width:1120px;--ck-article-width:740px}</style>
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="ck-exturl">
   
 
-
-
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{&quot;token&quot;: &quot;3427004e767c4897aaca21b358ef1dc2&quot;}'></script>
-
-
-
-
-
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js" integrity="sha256-kRsxecBnwG6mULFPe2E6UKnNm8XfDOuDwCOprjLZuX8=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
-  <script src="/js/third-party/tags/mermaid.js" defer></script>
-
-
-
-
-
-  
-
-
-
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
-  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":false,"archive":false,"delay":true,"timeout":3000,"priority":true,"url":"https://blog.pingchun.me/lilyscore-launch/"}</script>
-  <script src="/js/third-party/quicklink.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"LilyScore：我把 PDF 樂譜和伴奏放進同一個 App","url":"https://blog.pingchun.me/lilyscore-launch/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/lilyscore-launch/"},"description":"LilyScore 是 Android 樂譜練習 App，讓同一份 PDF 樂譜關聯多個示範或伴奏音檔，看譜時就能切換、變速與循環播放。","datePublished":"2026-08-22T00:00:00.000Z","dateModified":"2026-08-22T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/lilyscore-launch.png","keywords":["Side Project","Android"]}</script>
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="CalmKoala" type="application/atom+xml">
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
-      <i class="fa fa-search fa-fw fa-lg"></i>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">CalmKoala</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">One is never too old to learn</p>
-  </div>
-
-  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
-      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-系列"><a href="/series/" rel="section"><i class="fa fa-layer-group fa-fw"></i>系列</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類<span class="badge">12</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>標籤<span class="badge">15</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔<span class="badge">21</span></a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜尋
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  
-  <template id="search-popup-template"><div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="搜尋..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div></template>
-
-</header>
+<header class="ck-header">
+  <div class="ck-header-inner">
+    <div class="ck-brand-group">
+      <a class="ck-brand" href="/">
         
-  
-  <aside class="sidebar">
+          <img class="ck-brand-avatar" src="/images/avatar.svg" alt="CalmKoala" width="32" height="32">
+        
+        <span class="ck-brand-name">CalmKoala</span>
+      </a>
+      
+        <span class="ck-brand-sep" aria-hidden="true">/</span>
+        <span class="ck-brand-sub">One is never too old to learn</span>
+      
+    </div>
 
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目錄
-        </li>
-        <li class="sidebar-nav-overview">
-          本站概要
-        </li>
-      </ul>
+    <div class="ck-header-right">
+      <nav class="ck-nav" aria-label="主導覽">
+        
+          <a class="ck-nav-link" href="/">文章</a>
+        
+          <a class="ck-nav-link" href="/series/">系列</a>
+        
+          <a class="ck-nav-link" href="/archives/">歸檔</a>
+        
+          <a class="ck-nav-link" href="/about/">關於</a>
+        
+      </nav>
 
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E4%B8%80%E4%BB%BD%E8%AD%9C%EF%BC%8C%E5%88%87%E6%8F%9B%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BC%B4%E5%A5%8F%E7%89%88%E6%9C%AC"><span class="nav-number">1.</span> <span class="nav-text">同一份譜，切換不同的伴奏版本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%A1%E4%BD%8F%E7%9A%84%E5%85%AB%E5%B0%8F%E7%AF%80%EF%BC%8C%E4%B8%8D%E7%94%A8%E4%B8%80%E7%9B%B4%E9%87%8D%E6%8A%93%E9%80%B2%E5%BA%A6"><span class="nav-number">2.</span> <span class="nav-text">卡住的八小節，不用一直重抓進度</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%B3%E8%A8%98%E7%9A%84%E4%BA%8B%EF%BC%8C%E7%9B%B4%E6%8E%A5%E7%95%99%E5%9C%A8%E8%AD%9C%E4%B8%8A"><span class="nav-number">3.</span> <span class="nav-text">想記的事，直接留在譜上</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B7%B4%E7%BF%92%E4%B9%8B%E5%A4%96%EF%BC%8C%E4%B9%9F%E5%BE%97%E6%89%BE%E5%BE%97%E5%88%B0%E8%AD%9C"><span class="nav-number">4.</span> <span class="nav-text">練習之外，也得找得到譜</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%83%E9%81%A9%E5%90%88%E8%AA%B0"><span class="nav-number">5.</span> <span class="nav-text">它適合誰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8B%E8%BC%89-LilyScore"><span class="nav-number">6.</span> <span class="nav-text">下載 LilyScore</span></a></li></ol></div>
-        </div>
-        <!--/noindex-->
+      <div class="ck-header-actions">
+        
+        <button type="button" class="ck-tool-btn" id="ck-search-btn" aria-label="搜尋文章" title="搜尋文章 (⌘K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        
 
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="PingChun"
-      src="/images/avatar.png">
-  <p class="site-author-name" itemprop="name">PingChun</p>
-  <div class="site-description" itemprop="description">後端工程師<br> 寫程式學習筆記，以及 AI 工具、框架的觀察</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">21</span>
-          <span class="site-state-item-name">文章</span>
-        </a>
+        
+        <button type="button" class="ck-tool-btn" id="ck-theme-toggle" aria-label="切換深淺色模式" title="切換深淺色模式">
+          <svg class="ck-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ck-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        
+
+        <button type="button" class="ck-tool-btn ck-menu-toggle" id="ck-menu-toggle" aria-label="開啟選單" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">12</span>
-        <span class="site-state-item-name">分類</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">15</span>
-        <span class="site-state-item-name">標籤</span></a>
-      </div>
+    </div>
+  </div>
+  <div class="ck-masthead-rule" aria-hidden="true"></div>
+
+  <nav class="ck-mobile-nav" id="ck-mobile-nav" hidden aria-label="手機導覽">
+    
+      <a class="ck-mobile-nav-link" href="/">文章</a>
+    
+      <a class="ck-mobile-nav-link" href="/series/">系列</a>
+    
+      <a class="ck-mobile-nav-link" href="/archives/">歸檔</a>
+    
+      <a class="ck-mobile-nav-link" href="/about/">關於</a>
+    
   </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://www.threads.net/@ping_chun_chung" title="Threads → https:&#x2F;&#x2F;www.threads.net&#x2F;@ping_chun_chung" rel="noopener me" target="_blank"><i class="fab fa-threads fa-fw"></i>Threads</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="https://github.com/PingChunChung" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;PingChunChung" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
+</header>
 
-<div class="links-of-blogroll motion-element sidebar-series">
-  <div class="links-of-blogroll-title">
-    <i class="fa fa-layer-group fa-fw" aria-hidden="true"></i>
-    <a href="/series/">系列文章</a>
-  </div>
-  <ul class="sidebar-series-list">
-      <li>
-        <a href="/series/#series-b5c9fc19">
-          <span class="sidebar-series-name">讓 AI 打殺戮尖塔 2</span>
-          <span class="sidebar-series-badge">1</span>
-        </a>
-      </li>
-  </ul>
-</div>
+  <main class="ck-main">
+    
+
+<div class="ck-reading-progress" id="ck-reading-progress" aria-hidden="true"></div>
 
 
+<div class="ck-article-shell has-toc">
+  <article class="ck-article post-block">
+    
+    <div class="ck-breadcrumb">
+      <a href="/">← 文章列表</a>
+      
+        <span class="ck-dot">/</span>
+        
+          
+          <a href="/categories/%E5%80%8B%E4%BA%BA%E5%B0%88%E6%A1%88/">個人專案</a>
+        
+          <span class="ck-dot">›</span>
+          <a href="/categories/%E5%80%8B%E4%BA%BA%E5%B0%88%E6%A1%88/LilyScore/">LilyScore</a>
+        
+      
+      
+    </div>
+    
 
-        </div>
+    <header class="ck-article-header">
+      <div class="ck-article-meta">
+        <time class="ck-mono" datetime="2026-08-22">2026-08-22</time>
+        
+        
+          <span class="ck-dot">·</span>
+          <span>1.6k 字</span>
+        
+        
       </div>
-    </div>
+      <h1 class="ck-article-title">LilyScore：我把 PDF 樂譜和伴奏放進同一個 App</h1>
+      
+      
+    </header>
 
     
-  </aside>
-
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
-    <link itemprop="mainEntityOfPage" href="https://blog.pingchun.me/lilyscore-launch/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.png">
-      <meta itemprop="name" content="PingChun">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="CalmKoala">
-      <meta itemprop="description" content="後端工程師<br> 寫程式學習筆記，以及 AI 工具、框架的觀察">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="LilyScore：我把 PDF 樂譜和伴奏放進同一個 App | CalmKoala">
-      <meta itemprop="description" content="LilyScore 是 Android 樂譜練習 App，讓同一份 PDF 樂譜關聯多個示範或伴奏音檔，看譜時就能切換、變速與循環播放。">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          LilyScore：我把 PDF 樂譜和伴奏放進同一個 App
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">發表於</span>
-
-      <time title="創建時間：2026-08-22 08:00:00" itemprop="dateCreated datePublished" datetime="2026-08-22T08:00:00+08:00">2026-08-22</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分類於</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E5%80%8B%E4%BA%BA%E5%B0%88%E6%A1%88/" itemprop="url" rel="index"><span itemprop="name">個人專案</span></a>
-        </span>
-          ，
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E5%80%8B%E4%BA%BA%E5%B0%88%E6%A1%88/LilyScore/" itemprop="url" rel="index"><span itemprop="name">LilyScore</span></a>
-        </span>
-    </span>
-
-  
-
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="文章字數">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">文章字數：</span>
-      <span>1.6k</span>
-    </span>
-    <span class="post-meta-item" title="所需閱讀時間">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
-    </span>
-</div>
-
-        </div>
-      </header>
+    <div class="ck-outdated-notice" id="ck-outdated-notice" data-outdated-date="2026-08-22" hidden></div>
+    
 
     
+    <details class="ck-toc-mobile">
+      <summary>本頁目錄</summary>
+      <div class="ck-toc-mobile-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8C%E4%B8%80%E4%BB%BD%E8%AD%9C%EF%BC%8C%E5%88%87%E6%8F%9B%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BC%B4%E5%A5%8F%E7%89%88%E6%9C%AC"><span class="toc-text">同一份譜，切換不同的伴奏版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%A1%E4%BD%8F%E7%9A%84%E5%85%AB%E5%B0%8F%E7%AF%80%EF%BC%8C%E4%B8%8D%E7%94%A8%E4%B8%80%E7%9B%B4%E9%87%8D%E6%8A%93%E9%80%B2%E5%BA%A6"><span class="toc-text">卡住的八小節，不用一直重抓進度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%83%B3%E8%A8%98%E7%9A%84%E4%BA%8B%EF%BC%8C%E7%9B%B4%E6%8E%A5%E7%95%99%E5%9C%A8%E8%AD%9C%E4%B8%8A"><span class="toc-text">想記的事，直接留在譜上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B7%B4%E7%BF%92%E4%B9%8B%E5%A4%96%EF%BC%8C%E4%B9%9F%E5%BE%97%E6%89%BE%E5%BE%97%E5%88%B0%E8%AD%9C"><span class="toc-text">練習之外，也得找得到譜</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%83%E9%81%A9%E5%90%88%E8%AA%B0"><span class="toc-text">它適合誰</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BC%89-LilyScore"><span class="toc-text">下載 LilyScore</span></a></li></ol></div>
+    </details>
     
-    
-    <div class="post-body" itemprop="articleBody"><p>用 Android 手機或平板看 PDF 樂譜時，同一份譜可能要搭配原調、降半音等不同調性的伴奏，另外還有慢速示範，你會怎麼整理？我以前只能把它們丟在音樂資料夾。今天想換一個調練，就先離開 PDF、打開播放器，再從一串檔名裡找版本；有時還得播放幾秒，才知道自己有沒有選對。</p>
+
+    <div class="post-body ck-prose">
+      <p>用 Android 手機或平板看 PDF 樂譜時，同一份譜可能要搭配原調、降半音等不同調性的伴奏，另外還有慢速示範，你會怎麼整理？我以前只能把它們丟在音樂資料夾。今天想換一個調練，就先離開 PDF、打開播放器，再從一串檔名裡找版本；有時還得播放幾秒，才知道自己有沒有選對。</p>
 <p>所以我做了 LilyScore，先把同一份 PDF 樂譜和不同版本的伴奏收在一起，打開譜就能直接切換。不過找到伴奏只是開始，想練中間八小節，要切回播放器重抓進度；老師剛提醒的指法，又得另外找地方記。從紙本換成平板之後，譜是變輕了，練習流程卻還散在好幾個地方，於是後來又補進循環播放、註記與錄音。</p>
 <p>現在 LilyScore 樂譜練習已經在 Google Play 正式上架。我平常打開一份譜，會先選今天要用的伴奏，再開始練習那幾個一直彈不順的小節。</p>
 <span id="more"></span>
@@ -324,14 +192,14 @@
 <h2 id="同一份譜，切換不同的伴奏版本"><a href="#同一份譜，切換不同的伴奏版本" class="headerlink" title="同一份譜，切換不同的伴奏版本"></a>同一份譜，切換不同的伴奏版本</h2><p>我最先想處理的，就是那些明明屬於同一份譜，卻各自躺在資料夾裡的音檔。同一首曲子可能有原調、不同調性的伴奏，也可能有示範演奏、慢速版本或純伴奏。練習內容不同，看的仍是同一份譜，但在一般的檔案管理器裡，它們只是幾個彼此不認識的檔案。</p>
 <p>在 LilyScore 裡，可以把這些音檔關聯到同一份樂譜。綁定一次，以後打開這份譜就能看到各個版本，直接選擇今天要用的伴奏，不必跳到另一個 App 找檔案。不同調性的音檔要先準備好，LilyScore 不會自動替音訊變調；它做的事，是把這些版本收在同一份譜下面，讓切換時不用重新找路。</p>
 <h2 id="卡住的八小節，不用一直重抓進度"><a href="#卡住的八小節，不用一直重抓進度" class="headerlink" title="卡住的八小節，不用一直重抓進度"></a>卡住的八小節，不用一直重抓進度</h2><p>選好今天要用的伴奏，練習才真的開始。某一段反覆出錯時，通常得放慢、重聽，再彈一次。LilyScore 的播放器可以調整速度，也能設定 A 點與 B 點；音檔播到 B 點後會回到 A 點，讓同一段持續循環。眼睛留在譜上，手也不用每次演奏完再去拖那條細細的進度列。這就是我最想省掉的動作，A、B 點設好後，「再來一次」不用再碰進度列。</p>
-<img src="/images/lilyscore-ab-loop.webp" alt="在 LilyScore 的樂譜畫面直接播放伴奏與設定 A-B 循環" style="display: block; width: 100%; max-width: 480px; margin: 1.5rem auto;">
+<img src="/images/lilyscore-ab-loop.webp" alt="在 LilyScore 的樂譜畫面直接播放伴奏與設定 A-B 循環" style="display: block; width: 100%; max-width: 480px; margin: 1.5rem auto;" loading="lazy" decoding="async">
 
 <h2 id="想記的事，直接留在譜上"><a href="#想記的事，直接留在譜上" class="headerlink" title="想記的事，直接留在譜上"></a>想記的事，直接留在譜上</h2><p>有些提醒只在當下有意義。哪裡要換氣、哪顆音老是按錯、老師要我注意什麼，寫在另一個筆記 App 裡，下次打開譜時很容易忘記一起看。LilyScore 可以直接在譜面上使用筆、螢光筆與橡皮擦，也能加入直線與文字註記。這些標記獨立保存，不會修改原本的 PDF；備份時則會跟樂譜和其他練習資料一起打包。</p>
 <p>也可以直接錄下這次練習，錄音檔會跟目前這份譜放在一起。下次回來時，看得到上次圈了什麼，也能聽自己上次彈成什麼樣子。<del>有時候這個功能提供的勇氣比技術更重要</del></p>
-<img src="/images/lilyscore-annotation.webp" alt="在原始 PDF 之外保存手寫與螢光筆註記" style="display: block; width: 100%; max-width: 480px; margin: 1.5rem auto;">
+<img src="/images/lilyscore-annotation.webp" alt="在原始 PDF 之外保存手寫與螢光筆註記" style="display: block; width: 100%; max-width: 480px; margin: 1.5rem auto;" loading="lazy" decoding="async">
 
 <h2 id="練習之外，也得找得到譜"><a href="#練習之外，也得找得到譜" class="headerlink" title="練習之外，也得找得到譜"></a>練習之外，也得找得到譜</h2><p>樂譜少的時候，裝置裡放十幾份 PDF 還算好找。數量開始增加，檔名與資料夾很快就會變成另一項練習。LilyScore 有自己的樂譜庫，可以用資料夾整理、搜尋檔名，也會在首頁保留最近打開的樂譜。準備演出時，還能把要用的曲目排成演出清單，不用在台上臨時回檔案管理器翻資料夾。節拍器與調音器也在 App 裡，練習時不用再另外開一個工具。</p>
-<img src="/images/lilyscore-library.webp" alt="LilyScore 首頁的樂譜庫與最近樂譜" style="display: block; width: 100%; max-width: 480px; margin: 1.5rem auto;">
+<img src="/images/lilyscore-library.webp" alt="LilyScore 首頁的樂譜庫與最近樂譜" style="display: block; width: 100%; max-width: 480px; margin: 1.5rem auto;" loading="lazy" decoding="async">
 
 <h2 id="它適合誰"><a href="#它適合誰" class="headerlink" title="它適合誰"></a>它適合誰</h2><p>如果你已經用 Android 手機或平板看 PDF 樂譜，也習慣搭配示範、伴奏或自己的錄音練習，LilyScore 會比較對位。樂譜、音訊與註記都保存在裝置上，不需要帳號，日常練習也能離線使用。換手機時，可以先匯出備份，再到新裝置匯入。第一次使用也不用先整理完整個樂譜庫，挑一兩份常練的譜放進去就好。</p>
 <h2 id="下載-LilyScore"><a href="#下載-LilyScore" class="headerlink" title="下載 LilyScore"></a>下載 LilyScore</h2><p>LilyScore 已開放 Android 版下載。已經用手機或平板看譜，也常在幾個伴奏版本之間切換的人，可以先匯入一份常練的 PDF，再把示範或伴奏音檔放進去試試：</p>
@@ -342,164 +210,151 @@
 <section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/google-play-first-release/"><span class="related-post-title">第一次上 Google Play，最麻煩的不是寫 App</span><span class="related-post-meta">開發 · 2026-08-29</span></a></li><li><a class="related-post-card" href="/slay-the-spire-2-ai-a10/"><span class="related-post-title">讓 AI 打通殺戮尖塔 2，60 局贏 4 局</span><span class="related-post-meta">AI · 2026-11-28</span></a></li><li><a class="related-post-card" href="/telegram-message-formatting/"><span class="related-post-title">Telegram 訊息加了格式，怎麼就送不出去了？</span><span class="related-post-meta">開發 · 2026-10-10</span></a></li></ul></section>
     </div>
 
-    
-    
-    
-
-    <footer class="post-footer">
-<div class="post-share-bar" aria-label="分享文章">
-  <a class="post-share-btn" href="https://www.threads.net/intent/post?text=LilyScore%EF%BC%9A%E6%88%91%E6%8A%8A%20PDF%20%E6%A8%82%E8%AD%9C%E5%92%8C%E4%BC%B4%E5%A5%8F%E6%94%BE%E9%80%B2%E5%90%8C%E4%B8%80%E5%80%8B%20App%20https%3A%2F%2Fblog.pingchun.me%2Flilyscore-launch%2F" target="_blank" rel="noopener noreferrer">
-    <i class="fab fa-threads" aria-hidden="true"></i>
-    <span>分享到 Threads</span>
-  </a>
-  <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/lilyscore-launch/">
-    <i class="fa fa-link" aria-hidden="true"></i>
-    <span>複製文章連結</span>
-  </button>
-</div>
-<script>
-(() => {
-  const btns = document.querySelectorAll('.post-copy-link');
-  for (const btn of btns) {
-    if (btn.dataset.bound) continue;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', async () => {
-      const url = btn.dataset.url || location.href;
-      const label = btn.querySelector('span');
-      const prev = label.textContent;
-      try {
-        await navigator.clipboard.writeText(url);
-      } catch {
-        const input = document.createElement('input');
-        input.value = url;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        input.remove();
-      }
-      btn.classList.add('is-copied');
-      label.textContent = '已複製連結 ✓';
-      setTimeout(() => {
-        btn.classList.remove('is-copied');
-        label.textContent = prev;
-      }, 2000);
-    });
-  }
-})();
-</script>
-
-          <div class="followme">
-  <span>歡迎關注我的其它發布渠道</span>
-
-  <div class="social-list">
-
-      <div class="social-item">
-          <a target="_blank" class="social-link" href="https://www.threads.net/@ping_chun_chung">
-            <span class="icon">
-              <i class="fab fa-threads"></i>
-            </span>
-
-            <span class="label">Threads</span>
-          </a>
-      </div>
-
-      <div class="social-item">
-          <a target="_blank" class="social-link" href="/atom.xml">
-            <span class="icon">
-              <i class="fa fa-rss"></i>
-            </span>
-
-            <span class="label">RSS</span>
-          </a>
-      </div>
-  </div>
-</div>
-
-          <div class="post-tags">
-              <a href="/tags/Side-Project/" rel="tag"># Side Project</a>
-              <a href="/tags/Android/" rel="tag"># Android</a>
-          </div>
-
+    <footer class="post-footer ck-article-footer">
+      
+      <div class="post-tags">
         
+          <a href="/tags/Side-Project/">#Side Project</a>
+        
+          <a href="/tags/Android/">#Android</a>
+        
+      </div>
+      
 
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/when-multi-agent-works/" rel="prev" title="一個 AI agent 做不好，多開幾個就會比較好嗎？">
-                  <i class="fa fa-angle-left"></i> 一個 AI agent 做不好，多開幾個就會比較好嗎？
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/google-play-first-release/" rel="next" title="第一次上 Google Play，最麻煩的不是寫 App">
-                  第一次上 Google Play，最麻煩的不是寫 App <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
+      
+
+      
+      <div class="post-share-bar" aria-label="分享文章">
+        
+        <a class="post-share-btn" href="https://www.threads.net/intent/post?text=LilyScore%EF%BC%9A%E6%88%91%E6%8A%8A%20PDF%20%E6%A8%82%E8%AD%9C%E5%92%8C%E4%BC%B4%E5%A5%8F%E6%94%BE%E9%80%B2%E5%90%8C%E4%B8%80%E5%80%8B%20App%20https%3A%2F%2Fblog.pingchun.me%2Flilyscore-launch%2F" target="_blank" rel="noopener noreferrer">
+          <span>分享到 Threads</span>
+        </a>
+        
+        
+        <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/lilyscore-launch/">
+          <span>複製文章連結</span>
+        </button>
+        
+        
+        <button type="button" class="post-share-btn post-copy-md" data-md-url="/lilyscore-launch/index.md">
+          <span>複製 Markdown</span>
+        </button>
+        
+      </div>
+      
+
+      
+      
+<section class="ck-subscribe ck-subscribe-post" aria-label="訂閱新文章">
+  <h2 class="ck-subscribe-title">訂閱新文章</h2>
+  
+    <p class="ck-subscribe-desc">有新文章時寄信通知，不發廢信。</p>
+  
+  
+    <form class="ck-subscribe-form" action="https://api.follow.it/subscription-form/QnRQcXJsMFpkVHJtdWd5Y0Zrc0U3aXAvUFR1QTJuMnU2UGZiNUFJbGdpTW5GQUZFbGs1RWNtSmduc3RRd1Z1YitSdUc4Vzl4dlRLSVBsdVVKZXBkck5nTld0WFFjcXNJKy9CQVpYSSt4VVVseUpudDZ3Z2c2bHRlV0F5bWJFK2x8ck1MaysyUERCS1ZNY0JDODNwaDZSVTJJMXVyMC9CUHNDSjV0YWZpM2lpRT0=/8" method="post" target="_blank" rel="noopener noreferrer">
+      <input type="email" name="email" required spellcheck="false" placeholder="your@email.com" aria-label="Email">
+      <button type="submit">訂閱</button>
+    </form>
+  
+</section>
+
+
+      
+
+      
+      <nav class="post-nav" aria-label="前後篇文章">
+        <div class="post-nav-item">
+          
+            <a href="/google-play-first-release/" rel="prev">← 第一次上 Google Play，最麻煩的不是寫 App</a>
+          
+        </div>
+        <div class="post-nav-item post-nav-next">
+          
+            <a href="/when-multi-agent-works/" rel="next">一個 AI agent 做不好，多開幾個就會比較好嗎？ →</a>
+          
+        </div>
+      </nav>
+      
+
+      
+      <section class="ck-comments" aria-label="留言區">
+        <div class="comments giscus-container" data-giscus="{&#34;data-repo&#34;:&#34;CalmKoala/blog-comments&#34;,&#34;data-repo-id&#34;:&#34;R_kgDOSW-rXw&#34;,&#34;data-category&#34;:&#34;Announcements&#34;,&#34;data-category-id&#34;:&#34;DIC_kwDOSW-rX84DL22a&#34;,&#34;data-mapping&#34;:&#34;pathname&#34;,&#34;data-strict&#34;:&#34;1&#34;,&#34;data-reactions-enabled&#34;:&#34;1&#34;,&#34;data-emit-metadata&#34;:&#34;0&#34;,&#34;data-input-position&#34;:&#34;top&#34;,&#34;data-theme&#34;:&#34;preferred_color_scheme&#34;,&#34;data-lang&#34;:&#34;zh-TW&#34;,&#34;data-loading&#34;:&#34;lazy&#34;,&#34;crossorigin&#34;:&#34;anonymous&#34;}"></div>
+      </section>
+      
     </footer>
   </article>
-</div>
-
-
-
-
-
-
-    <div class="comments giscus-container"></div>
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2023 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">PingChun</span>
-  </div>
-<div class="wordcount">
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-line"></i>
-    </span>
-    <span title="總字數">70k</span>
-  </span>
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="所需總閱讀時間">3:53</span>
-  </span>
-</div>
-
-    </div>
-  </footer>
 
   
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-  </div>
-  <div class="back-to-top" role="button" aria-label="回到頂端">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
+  <aside class="ck-toc-aside" aria-label="本頁目錄">
+    <div class="ck-toc-sticky">
+      <div class="ck-toc-heading">本頁目錄</div>
+      <div class="ck-toc-nav" id="ck-toc-nav">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8C%E4%B8%80%E4%BB%BD%E8%AD%9C%EF%BC%8C%E5%88%87%E6%8F%9B%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BC%B4%E5%A5%8F%E7%89%88%E6%9C%AC"><span class="toc-text">同一份譜，切換不同的伴奏版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%A1%E4%BD%8F%E7%9A%84%E5%85%AB%E5%B0%8F%E7%AF%80%EF%BC%8C%E4%B8%8D%E7%94%A8%E4%B8%80%E7%9B%B4%E9%87%8D%E6%8A%93%E9%80%B2%E5%BA%A6"><span class="toc-text">卡住的八小節，不用一直重抓進度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%83%B3%E8%A8%98%E7%9A%84%E4%BA%8B%EF%BC%8C%E7%9B%B4%E6%8E%A5%E7%95%99%E5%9C%A8%E8%AD%9C%E4%B8%8A"><span class="toc-text">想記的事，直接留在譜上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B7%B4%E7%BF%92%E4%B9%8B%E5%A4%96%EF%BC%8C%E4%B9%9F%E5%BE%97%E6%89%BE%E5%BE%97%E5%88%B0%E8%AD%9C"><span class="toc-text">練習之外，也得找得到譜</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%83%E9%81%A9%E5%90%88%E8%AA%B0"><span class="toc-text">它適合誰</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BC%89-LilyScore"><span class="toc-text">下載 LilyScore</span></a></li></ol>
+      </div>
+    </div>
+  </aside>
+  
+</div>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-<script>
-document.addEventListener('page:loaded', async () => {
-  if (!CONFIG.page.comments) return;
-  await NexT.utils.loadComments('.giscus-container');
-  await NexT.utils.getScript('https://giscus.app/client.js', {
-    attributes: Object.assign({ async: true }, {"data-repo":"CalmKoala/blog-comments","data-repo-id":"R_kgDOSW-rXw","data-category":"Announcements","data-category-id":"DIC_kwDOSW-rX84DL22a","data-mapping":"pathname","data-strict":"1","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-theme":"preferred_color_scheme","data-lang":"zh-TW","data-loading":"lazy","crossorigin":"anonymous"}),
-    parentNode: document.querySelector('.giscus-container')
-  });
-});
-</script>
+  </main>
+  
+<footer class="ck-footer">
+  <div class="ck-footer-inner">
+    <p class="ck-footer-copy">© 2023–2026 PingChun · CalmKoala</p>
+    
+    <div class="ck-footer-links">
+      
+        <a href="https://www.threads.net/@ping_chun_chung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>Threads</a>
+      
+        <a href="https://github.com/PingChunChung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>GitHub</a>
+      
+        <a href="/rss/">RSS</a>
+      
+    </div>
+    
+  </div>
+</footer>
+
+
+  
+  <button type="button" class="ck-back2top" id="ck-back2top" aria-label="回到頂部" title="回到頂部">
+    <span aria-hidden="true">↑</span>
+    <span class="ck-back2top-pct ck-mono" id="ck-back2top-pct">0%</span>
+  </button>
+  
+
+  
+  <div class="ck-search-modal" id="ck-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜尋文章">
+    <div class="ck-search-backdrop" data-close-search></div>
+    <div class="ck-search-panel">
+      <div class="ck-search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ck-search-input" type="search" placeholder="搜尋標題、#標籤、分類或內文（支援多關鍵字）…" autocomplete="off">
+        <button type="button" class="ck-search-esc" data-close-search>ESC</button>
+      </div>
+      <div id="ck-search-results" class="ck-search-results">
+        <p class="ck-search-hint">輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）</p>
+      </div>
+    </div>
+  </div>
+  
+
+  
+  <div class="ck-lightbox" id="ck-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <img id="ck-lightbox-img" src="" alt="">
+  </div>
+  
+
+  <script id="ck-config" type="application/json">{"searchPath":"/search.xml","searchHint":"輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）","searchEmpty":"找不到符合的文章","codeCopy":true,"codeCopyLabel":"複製","codeCopiedLabel":"已複製 ✓","codeLanguage":true,"codeFold":true,"codeFoldHeight":500,"codeFoldLabel":"展開程式碼","headingAnchor":true,"outdatedEnable":true,"outdatedDays":365,"outdatedPrefix":"本文最後更新於 ","outdatedSuffix":"，部分工具版本或操作步驟可能已有變動。","imageZoom":true,"imageCaption":true,"readingProgress":true,"shareCopiedLabel":"已複製連結 ✓","shareMdCopiedLabel":"已複製 Markdown ✓","back2top":true,"back2topPercent":true,"mermaidEnable":true,"mermaidCdn":"https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs","mermaidThemeLight":"neutral","mermaidThemeDark":"dark","panguEnable":true,"panguCdn":"https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js","quicklinkEnable":true,"quicklinkCdn":"https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js","quicklinkDelay":true,"quicklinkTimeout":3000,"announcementKey":"","darkModeEnable":true,"darkModeDefault":"auto"}</script>
+  <script defer src="/js/calmkoala.js"></script>
+  
+  
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3427004e767c4897aaca21b358ef1dc2"}'></script>
+  
+  
+  
+  
+  
+  
 </body>
 </html>

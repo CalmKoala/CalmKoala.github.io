@@ -2,8 +2,8 @@
   <!-- CalmKoala og:image 社群分享圖 1200x630 -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#EFF4F5"/>
-      <stop offset="1" stop-color="#DDE7E9"/>
+      <stop offset="0" stop-color="#F8F7F4"/>
+      <stop offset="1" stop-color="#EFECE4"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
@@ -26,7 +26,7 @@
   </g>
 
   <!-- 文字 -->
-  <text x="575" y="285" font-family="Segoe UI, Arial, sans-serif" font-size="120" font-weight="700" fill="#2E353B">CalmKoala</text>
-  <text x="578" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="400" fill="#5A636B">One is never too old to learn</text>
-  <rect x="580" y="385" width="120" height="6" rx="3" fill="#9AA6B0"/>
+  <text x="575" y="285" font-family="Segoe UI, Arial, sans-serif" font-size="120" font-weight="700" fill="#1F2428">CalmKoala</text>
+  <text x="578" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="400" fill="#5C656C">One is never too old to learn</text>
+  <rect x="580" y="385" width="120" height="6" rx="3" fill="#2A645B"/>
 </svg>

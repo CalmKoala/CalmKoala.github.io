@@ -1,25 +1,45 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const enable = true;
+        const def = "auto";
+        let t = def === 'dark' ? 'dark' : 'light';
+        if (enable) {
+          const saved = localStorage.getItem('ck-theme');
+          if (saved === 'dark' || saved === 'light') t = saved;
+          else if (def === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  
+  <title>CLI 也能當 AI agent 的後端 | CalmKoala</title>
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
+  <meta name="keywords" content="AI, AI agent, 自動化">
+  
+  
+  <meta name="follow.it-verification-code" content="K1Pl2yAYjgGPDb8P5tUf">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
-  <link rel="mask-icon" href="/images/koala-mono.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.pingchun.me","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":true,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
-
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="mask-icon" href="/images/koala-mono.svg" color="#2a645b">
+  <link rel="alternate" type="application/atom+xml" title="CalmKoala" href="/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="/subscription-cli-always-on-agent/index.md">
+  
+  <link rel="canonical" href="https://blog.pingchun.me/subscription-cli-always-on-agent/">
+  
+  
     <meta name="description" content="自己架 AI agent 不一定要另外付模型 API 費用，把已訂閱的 Claude Code 或 Codex CLI 當成 subprocess 後端也能跑起來。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="CLI 也能當 AI agent 的後端">
@@ -36,316 +56,155 @@
 <meta property="article:tag" content="自動化">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://blog.pingchun.me/og/subscription-cli-always-on-agent.png">
-
-
-<link rel="canonical" href="https://blog.pingchun.me/subscription-cli-always-on-agent/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://blog.pingchun.me/subscription-cli-always-on-agent/","path":"/subscription-cli-always-on-agent/","title":"CLI 也能當 AI agent 的後端"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>CLI 也能當 AI agent 的後端 | CalmKoala</title>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"CLI 也能當 AI agent 的後端","url":"https://blog.pingchun.me/subscription-cli-always-on-agent/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/subscription-cli-always-on-agent/"},"description":"自己架 AI agent 不一定要另外付模型 API 費用，把已訂閱的 Claude Code 或 Codex CLI 當成 subprocess 後端也能跑起來。","datePublished":"2026-07-19T00:00:00.000Z","dateModified":"2026-07-19T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/subscription-cli-always-on-agent.png","keywords":["AI","AI agent","自動化"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CalmKoala","item":"https://blog.pingchun.me/"},{"@type":"ListItem","position":2,"name":"學習筆記","item":"https://blog.pingchun.me/categories/study-notes/"},{"@type":"ListItem","position":3,"name":"CLI 也能當 AI agent 的後端","item":"https://blog.pingchun.me/subscription-cli-always-on-agent/"}]}</script>
+  
+  <link rel="stylesheet" href="/css/calmkoala.css">
+  
+  <style>:root{--ck-font-size:16px;--ck-prose-size:1.02rem;--ck-line-height:1.85;--ck-shell-width:1120px;--ck-article-width:740px}</style>
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="ck-exturl">
   
 
-
-
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{&quot;token&quot;: &quot;3427004e767c4897aaca21b358ef1dc2&quot;}'></script>
-
-
-
-
-
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js" integrity="sha256-kRsxecBnwG6mULFPe2E6UKnNm8XfDOuDwCOprjLZuX8=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
-  <script src="/js/third-party/tags/mermaid.js" defer></script>
-
-
-
-
-
-  
-
-
-
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
-  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":false,"archive":false,"delay":true,"timeout":3000,"priority":true,"url":"https://blog.pingchun.me/subscription-cli-always-on-agent/"}</script>
-  <script src="/js/third-party/quicklink.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"CLI 也能當 AI agent 的後端","url":"https://blog.pingchun.me/subscription-cli-always-on-agent/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/subscription-cli-always-on-agent/"},"description":"自己架 AI agent 不一定要另外付模型 API 費用，把已訂閱的 Claude Code 或 Codex CLI 當成 subprocess 後端也能跑起來。","datePublished":"2026-07-19T00:00:00.000Z","dateModified":"2026-07-19T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/subscription-cli-always-on-agent.png","keywords":["AI","自動化","AI agent"]}</script>
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="CalmKoala" type="application/atom+xml">
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
-      <i class="fa fa-search fa-fw fa-lg"></i>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">CalmKoala</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">One is never too old to learn</p>
-  </div>
-
-  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
-      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-系列"><a href="/series/" rel="section"><i class="fa fa-layer-group fa-fw"></i>系列</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類<span class="badge">12</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>標籤<span class="badge">15</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔<span class="badge">21</span></a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜尋
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  
-  <template id="search-popup-template"><div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="搜尋..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div></template>
-
-</header>
+<header class="ck-header">
+  <div class="ck-header-inner">
+    <div class="ck-brand-group">
+      <a class="ck-brand" href="/">
         
-  
-  <aside class="sidebar">
+          <img class="ck-brand-avatar" src="/images/avatar.svg" alt="CalmKoala" width="32" height="32">
+        
+        <span class="ck-brand-name">CalmKoala</span>
+      </a>
+      
+        <span class="ck-brand-sep" aria-hidden="true">/</span>
+        <span class="ck-brand-sub">One is never too old to learn</span>
+      
+    </div>
 
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目錄
-        </li>
-        <li class="sidebar-nav-overview">
-          本站概要
-        </li>
-      </ul>
+    <div class="ck-header-right">
+      <nav class="ck-nav" aria-label="主導覽">
+        
+          <a class="ck-nav-link" href="/">文章</a>
+        
+          <a class="ck-nav-link" href="/series/">系列</a>
+        
+          <a class="ck-nav-link" href="/archives/">歸檔</a>
+        
+          <a class="ck-nav-link" href="/about/">關於</a>
+        
+      </nav>
 
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8A%8A-API-client-%E6%8F%9B%E6%88%90%E4%B8%80%E5%80%8B-CLI-process"><span class="nav-number">1.</span> <span class="nav-text">把 API client 換成一個 CLI process</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#CLI-%E6%86%91%E4%BB%80%E9%BA%BC%E8%83%BD%E7%95%B6-backend"><span class="nav-number">2.</span> <span class="nav-text">CLI 憑什麼能當 backend</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E6%AD%A3%E9%BA%BB%E7%85%A9%E7%9A%84%E6%98%AF-process-lifecycle"><span class="nav-number">3.</span> <span class="nav-text">真正麻煩的是 process lifecycle</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A8%82%E9%96%B1%E5%B8%B3%E8%99%9F%E4%B9%9F%E8%83%BD%E6%B2%BF%E7%94%A8"><span class="nav-number">4.</span> <span class="nav-text">訂閱帳號也能沿用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%80%E9%BA%BC%E6%99%82%E5%80%99%E4%B8%8D%E8%A9%B2%E9%80%99%E6%A8%A3%E5%81%9A"><span class="nav-number">5.</span> <span class="nav-text">什麼時候不該這樣做</span></a></li></ol></div>
-        </div>
-        <!--/noindex-->
+      <div class="ck-header-actions">
+        
+        <button type="button" class="ck-tool-btn" id="ck-search-btn" aria-label="搜尋文章" title="搜尋文章 (⌘K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        
 
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="PingChun"
-      src="/images/avatar.png">
-  <p class="site-author-name" itemprop="name">PingChun</p>
-  <div class="site-description" itemprop="description">後端工程師<br> 寫程式學習筆記，以及 AI 工具、框架的觀察</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">21</span>
-          <span class="site-state-item-name">文章</span>
-        </a>
+        
+        <button type="button" class="ck-tool-btn" id="ck-theme-toggle" aria-label="切換深淺色模式" title="切換深淺色模式">
+          <svg class="ck-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ck-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        
+
+        <button type="button" class="ck-tool-btn ck-menu-toggle" id="ck-menu-toggle" aria-label="開啟選單" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">12</span>
-        <span class="site-state-item-name">分類</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">15</span>
-        <span class="site-state-item-name">標籤</span></a>
-      </div>
+    </div>
+  </div>
+  <div class="ck-masthead-rule" aria-hidden="true"></div>
+
+  <nav class="ck-mobile-nav" id="ck-mobile-nav" hidden aria-label="手機導覽">
+    
+      <a class="ck-mobile-nav-link" href="/">文章</a>
+    
+      <a class="ck-mobile-nav-link" href="/series/">系列</a>
+    
+      <a class="ck-mobile-nav-link" href="/archives/">歸檔</a>
+    
+      <a class="ck-mobile-nav-link" href="/about/">關於</a>
+    
   </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://www.threads.net/@ping_chun_chung" title="Threads → https:&#x2F;&#x2F;www.threads.net&#x2F;@ping_chun_chung" rel="noopener me" target="_blank"><i class="fab fa-threads fa-fw"></i>Threads</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="https://github.com/PingChunChung" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;PingChunChung" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
+</header>
 
-<div class="links-of-blogroll motion-element sidebar-series">
-  <div class="links-of-blogroll-title">
-    <i class="fa fa-layer-group fa-fw" aria-hidden="true"></i>
-    <a href="/series/">系列文章</a>
-  </div>
-  <ul class="sidebar-series-list">
-      <li>
-        <a href="/series/#series-b5c9fc19">
-          <span class="sidebar-series-name">讓 AI 打殺戮尖塔 2</span>
-          <span class="sidebar-series-badge">1</span>
-        </a>
-      </li>
-  </ul>
-</div>
+  <main class="ck-main">
+    
+
+<div class="ck-reading-progress" id="ck-reading-progress" aria-hidden="true"></div>
 
 
+<div class="ck-article-shell has-toc">
+  <article class="ck-article post-block">
+    
+    <div class="ck-breadcrumb">
+      <a href="/">← 文章列表</a>
+      
+        <span class="ck-dot">/</span>
+        
+          
+          <a href="/categories/study-notes/">學習筆記</a>
+        
+          <span class="ck-dot">›</span>
+          <a href="/categories/study-notes/AI/">AI</a>
+        
+      
+      
+    </div>
+    
 
-        </div>
+    <header class="ck-article-header">
+      <div class="ck-article-meta">
+        <time class="ck-mono" datetime="2026-07-19">2026-07-19</time>
+        
+        
+          <span class="ck-dot">·</span>
+          <span>2.5k 字</span>
+        
+        
       </div>
-    </div>
+      <h1 class="ck-article-title">CLI 也能當 AI agent 的後端</h1>
+      
+        <p class="ck-article-subtitle">自己做 AI agent，不一定得從模型 API 開始。</p>
+      
+      
+    </header>
 
     
-  </aside>
-
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
-    <link itemprop="mainEntityOfPage" href="https://blog.pingchun.me/subscription-cli-always-on-agent/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.png">
-      <meta itemprop="name" content="PingChun">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="CalmKoala">
-      <meta itemprop="description" content="後端工程師<br> 寫程式學習筆記，以及 AI 工具、框架的觀察">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="CLI 也能當 AI agent 的後端 | CalmKoala">
-      <meta itemprop="description" content="自己架 AI agent 不一定要另外付模型 API 費用，把已訂閱的 Claude Code 或 Codex CLI 當成 subprocess 後端也能跑起來。">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          CLI 也能當 AI agent 的後端
-        </h1>
-          <p class="post-subtitle" itemprop="alternativeHeadline">自己做 AI agent，不一定得從模型 API 開始。</p>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">發表於</span>
-
-      <time title="創建時間：2026-07-19 08:00:00" itemprop="dateCreated datePublished" datetime="2026-07-19T08:00:00+08:00">2026-07-19</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分類於</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/study-notes/" itemprop="url" rel="index"><span itemprop="name">學習筆記</span></a>
-        </span>
-          ，
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/study-notes/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
-        </span>
-    </span>
-
-  
-
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="文章字數">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">文章字數：</span>
-      <span>2.5k</span>
-    </span>
-    <span class="post-meta-item" title="所需閱讀時間">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
-    </span>
-</div>
-
-        </div>
-      </header>
+    <div class="ck-outdated-notice" id="ck-outdated-notice" data-outdated-date="2026-07-19" hidden></div>
+    
 
     
+    <details class="ck-toc-mobile">
+      <summary>本頁目錄</summary>
+      <div class="ck-toc-mobile-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A-API-client-%E6%8F%9B%E6%88%90%E4%B8%80%E5%80%8B-CLI-process"><span class="toc-text">把 API client 換成一個 CLI process</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#CLI-%E6%86%91%E4%BB%80%E9%BA%BC%E8%83%BD%E7%95%B6-backend"><span class="toc-text">CLI 憑什麼能當 backend</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9C%9F%E6%AD%A3%E9%BA%BB%E7%85%A9%E7%9A%84%E6%98%AF-process-lifecycle"><span class="toc-text">真正麻煩的是 process lifecycle</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A8%82%E9%96%B1%E5%B8%B3%E8%99%9F%E4%B9%9F%E8%83%BD%E6%B2%BF%E7%94%A8"><span class="toc-text">訂閱帳號也能沿用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E9%BA%BC%E6%99%82%E5%80%99%E4%B8%8D%E8%A9%B2%E9%80%99%E6%A8%A3%E5%81%9A"><span class="toc-text">什麼時候不該這樣做</span></a></li></ol></div>
+    </details>
     
-    
-    <div class="post-body" itemprop="articleBody"><p>現在使用市面上的 AI agent framework，安裝完後遇到的第一個設定，通常就是選擇模型供應商，再填入一組 API key。</p>
+
+    <div class="post-body ck-prose">
+      <p>現在使用市面上的 AI agent framework，安裝完後遇到的第一個設定，通常就是選擇模型供應商，再填入一組 API key。</p>
 <p>這個設計很合理，框架總得知道要去哪裡找模型。但我卡在一個很現實的地方，我本來就在付 Claude 和 ChatGPT 的訂閱費，平常使用 Claude Code 與 Codex CLI 也都包含在方案額度裡。</p>
 <p>如果 agent 改走模型 API，等於又多開一條按 token 計費的路徑。技術上沒有問題，但我的錢很有問題啊啊啊。</p>
 <p>既然 CLI 已經登入，也支援非互動執行，能不能讓自己的 program 直接呼叫它？答案當然是可以，原本給人操作的 CLI，也能放到 agent 的模型層，成為一種 backend。</p>
 <span id="more"></span>
 
 <h2 id="把-API-client-換成一個-CLI-process"><a href="#把-API-client-換成一個-CLI-process" class="headerlink" title="把 API client 換成一個 CLI process"></a>把 API client 換成一個 CLI process</h2><p>一般的 agent 架構大概長這樣：</p>
-<pre>
-<code class="mermaid">
-
-flowchart LR
+<pre class="mermaid-block"><code class="mermaid">flowchart LR
   USER[使用者] --&gt; APP[Agent program]
   APP --&gt; SDK[模型 SDK &#x2F; API client]
-  SDK --&gt; API[模型 API]
-</code>
-</pre>
+  SDK --&gt; API[模型 API]</code></pre>
 
 <p>改用 CLI 後，中間那層換成 OS 裡的一個 subprocess：</p>
-<pre>
-<code class="mermaid">
-
-flowchart LR
+<pre class="mermaid-block"><code class="mermaid">flowchart LR
   USER[使用者] --&gt; APP[Agent program]
   APP --&gt;|啟動 process、傳入 prompt| CLI[Claude Code &#x2F; Codex CLI]
   CLI --&gt;|JSON &#x2F; 串流事件| APP
-  CLI --&gt; MODEL[模型服務]
-</code>
-</pre>
+  CLI --&gt; MODEL[模型服務]</code></pre>
 
 <p>Agent program 啟動 CLI，把 prompt 寫進 stdin，再從 stdout 讀回結構化事件。對 agent program 而言，這和呼叫 SDK 的角色很接近，只是邊界從 function call 變成 process communication。</p>
 <p>模型服務背後當然還是存在。這裡省掉的是「自己的 program 直接整合供應商 API」那一層，並非讓模型離線執行。</p>
@@ -370,165 +229,153 @@ flowchart LR
 <section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/background-ai-agent-tasks/"><span class="related-post-title">哪些工作該交給背景 AI agent？</span><span class="related-post-meta">AI · 2026-09-05</span></a></li><li><a class="related-post-card" href="/when-multi-agent-works/"><span class="related-post-title">一個 AI agent 做不好，多開幾個就會比較好嗎？</span><span class="related-post-meta">AI · 2026-08-15</span></a></li><li><a class="related-post-card" href="/ai-agent-skills-more-is-better/"><span class="related-post-title">Skill 裝得越多，AI agent 就越好用嗎？</span><span class="related-post-meta">AI · 2026-08-08</span></a></li></ul></section>
     </div>
 
-    
-    
-    
-
-    <footer class="post-footer">
-<div class="post-share-bar" aria-label="分享文章">
-  <a class="post-share-btn" href="https://www.threads.net/intent/post?text=CLI%20%E4%B9%9F%E8%83%BD%E7%95%B6%20AI%20agent%20%E7%9A%84%E5%BE%8C%E7%AB%AF%20https%3A%2F%2Fblog.pingchun.me%2Fsubscription-cli-always-on-agent%2F" target="_blank" rel="noopener noreferrer">
-    <i class="fab fa-threads" aria-hidden="true"></i>
-    <span>分享到 Threads</span>
-  </a>
-  <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/subscription-cli-always-on-agent/">
-    <i class="fa fa-link" aria-hidden="true"></i>
-    <span>複製文章連結</span>
-  </button>
-</div>
-<script>
-(() => {
-  const btns = document.querySelectorAll('.post-copy-link');
-  for (const btn of btns) {
-    if (btn.dataset.bound) continue;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', async () => {
-      const url = btn.dataset.url || location.href;
-      const label = btn.querySelector('span');
-      const prev = label.textContent;
-      try {
-        await navigator.clipboard.writeText(url);
-      } catch {
-        const input = document.createElement('input');
-        input.value = url;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        input.remove();
-      }
-      btn.classList.add('is-copied');
-      label.textContent = '已複製連結 ✓';
-      setTimeout(() => {
-        btn.classList.remove('is-copied');
-        label.textContent = prev;
-      }, 2000);
-    });
-  }
-})();
-</script>
-
-          <div class="followme">
-  <span>歡迎關注我的其它發布渠道</span>
-
-  <div class="social-list">
-
-      <div class="social-item">
-          <a target="_blank" class="social-link" href="https://www.threads.net/@ping_chun_chung">
-            <span class="icon">
-              <i class="fab fa-threads"></i>
-            </span>
-
-            <span class="label">Threads</span>
-          </a>
-      </div>
-
-      <div class="social-item">
-          <a target="_blank" class="social-link" href="/atom.xml">
-            <span class="icon">
-              <i class="fa fa-rss"></i>
-            </span>
-
-            <span class="label">RSS</span>
-          </a>
-      </div>
-  </div>
-</div>
-
-          <div class="post-tags">
-              <a href="/tags/AI/" rel="tag"># AI</a>
-              <a href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96/" rel="tag"># 自動化</a>
-              <a href="/tags/AI-agent/" rel="tag"># AI agent</a>
-          </div>
-
+    <footer class="post-footer ck-article-footer">
+      
+      <div class="post-tags">
         
+          <a href="/tags/AI/">#AI</a>
+        
+          <a href="/tags/AI-agent/">#AI agent</a>
+        
+          <a href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96/">#自動化</a>
+        
+      </div>
+      
 
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/long-running-service-watchdog/" rel="prev" title="一個人也需要 SRE">
-                  <i class="fa fa-angle-left"></i> 一個人也需要 SRE
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/llm-agent-isolation/" rel="next" title="多人共用 AI bot，別讓它認錯使用者">
-                  多人共用 AI bot，別讓它認錯使用者 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
+      
+
+      
+      <div class="post-share-bar" aria-label="分享文章">
+        
+        <a class="post-share-btn" href="https://www.threads.net/intent/post?text=CLI%20%E4%B9%9F%E8%83%BD%E7%95%B6%20AI%20agent%20%E7%9A%84%E5%BE%8C%E7%AB%AF%20https%3A%2F%2Fblog.pingchun.me%2Fsubscription-cli-always-on-agent%2F" target="_blank" rel="noopener noreferrer">
+          <span>分享到 Threads</span>
+        </a>
+        
+        
+        <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/subscription-cli-always-on-agent/">
+          <span>複製文章連結</span>
+        </button>
+        
+        
+        <button type="button" class="post-share-btn post-copy-md" data-md-url="/subscription-cli-always-on-agent/index.md">
+          <span>複製 Markdown</span>
+        </button>
+        
+      </div>
+      
+
+      
+      
+<section class="ck-subscribe ck-subscribe-post" aria-label="訂閱新文章">
+  <h2 class="ck-subscribe-title">訂閱新文章</h2>
+  
+    <p class="ck-subscribe-desc">有新文章時寄信通知，不發廢信。</p>
+  
+  
+    <form class="ck-subscribe-form" action="https://api.follow.it/subscription-form/QnRQcXJsMFpkVHJtdWd5Y0Zrc0U3aXAvUFR1QTJuMnU2UGZiNUFJbGdpTW5GQUZFbGs1RWNtSmduc3RRd1Z1YitSdUc4Vzl4dlRLSVBsdVVKZXBkck5nTld0WFFjcXNJKy9CQVpYSSt4VVVseUpudDZ3Z2c2bHRlV0F5bWJFK2x8ck1MaysyUERCS1ZNY0JDODNwaDZSVTJJMXVyMC9CUHNDSjV0YWZpM2lpRT0=/8" method="post" target="_blank" rel="noopener noreferrer">
+      <input type="email" name="email" required spellcheck="false" placeholder="your@email.com" aria-label="Email">
+      <button type="submit">訂閱</button>
+    </form>
+  
+</section>
+
+
+      
+
+      
+      <nav class="post-nav" aria-label="前後篇文章">
+        <div class="post-nav-item">
+          
+            <a href="/llm-agent-isolation/" rel="prev">← 多人共用 AI bot，別讓它認錯使用者</a>
+          
+        </div>
+        <div class="post-nav-item post-nav-next">
+          
+            <a href="/long-running-service-watchdog/" rel="next">一個人也需要 SRE →</a>
+          
+        </div>
+      </nav>
+      
+
+      
+      <section class="ck-comments" aria-label="留言區">
+        <div class="comments giscus-container" data-giscus="{&#34;data-repo&#34;:&#34;CalmKoala/blog-comments&#34;,&#34;data-repo-id&#34;:&#34;R_kgDOSW-rXw&#34;,&#34;data-category&#34;:&#34;Announcements&#34;,&#34;data-category-id&#34;:&#34;DIC_kwDOSW-rX84DL22a&#34;,&#34;data-mapping&#34;:&#34;pathname&#34;,&#34;data-strict&#34;:&#34;1&#34;,&#34;data-reactions-enabled&#34;:&#34;1&#34;,&#34;data-emit-metadata&#34;:&#34;0&#34;,&#34;data-input-position&#34;:&#34;top&#34;,&#34;data-theme&#34;:&#34;preferred_color_scheme&#34;,&#34;data-lang&#34;:&#34;zh-TW&#34;,&#34;data-loading&#34;:&#34;lazy&#34;,&#34;crossorigin&#34;:&#34;anonymous&#34;}"></div>
+      </section>
+      
     </footer>
   </article>
-</div>
-
-
-
-
-
-
-    <div class="comments giscus-container"></div>
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2023 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">PingChun</span>
-  </div>
-<div class="wordcount">
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-line"></i>
-    </span>
-    <span title="總字數">70k</span>
-  </span>
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="所需總閱讀時間">3:53</span>
-  </span>
-</div>
-
-    </div>
-  </footer>
 
   
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-  </div>
-  <div class="back-to-top" role="button" aria-label="回到頂端">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
+  <aside class="ck-toc-aside" aria-label="本頁目錄">
+    <div class="ck-toc-sticky">
+      <div class="ck-toc-heading">本頁目錄</div>
+      <div class="ck-toc-nav" id="ck-toc-nav">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A-API-client-%E6%8F%9B%E6%88%90%E4%B8%80%E5%80%8B-CLI-process"><span class="toc-text">把 API client 換成一個 CLI process</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#CLI-%E6%86%91%E4%BB%80%E9%BA%BC%E8%83%BD%E7%95%B6-backend"><span class="toc-text">CLI 憑什麼能當 backend</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9C%9F%E6%AD%A3%E9%BA%BB%E7%85%A9%E7%9A%84%E6%98%AF-process-lifecycle"><span class="toc-text">真正麻煩的是 process lifecycle</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A8%82%E9%96%B1%E5%B8%B3%E8%99%9F%E4%B9%9F%E8%83%BD%E6%B2%BF%E7%94%A8"><span class="toc-text">訂閱帳號也能沿用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E9%BA%BC%E6%99%82%E5%80%99%E4%B8%8D%E8%A9%B2%E9%80%99%E6%A8%A3%E5%81%9A"><span class="toc-text">什麼時候不該這樣做</span></a></li></ol>
+      </div>
+    </div>
+  </aside>
+  
+</div>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-<script>
-document.addEventListener('page:loaded', async () => {
-  if (!CONFIG.page.comments) return;
-  await NexT.utils.loadComments('.giscus-container');
-  await NexT.utils.getScript('https://giscus.app/client.js', {
-    attributes: Object.assign({ async: true }, {"data-repo":"CalmKoala/blog-comments","data-repo-id":"R_kgDOSW-rXw","data-category":"Announcements","data-category-id":"DIC_kwDOSW-rX84DL22a","data-mapping":"pathname","data-strict":"1","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-theme":"preferred_color_scheme","data-lang":"zh-TW","data-loading":"lazy","crossorigin":"anonymous"}),
-    parentNode: document.querySelector('.giscus-container')
-  });
-});
-</script>
+  </main>
+  
+<footer class="ck-footer">
+  <div class="ck-footer-inner">
+    <p class="ck-footer-copy">© 2023–2026 PingChun · CalmKoala</p>
+    
+    <div class="ck-footer-links">
+      
+        <a href="https://www.threads.net/@ping_chun_chung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>Threads</a>
+      
+        <a href="https://github.com/PingChunChung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>GitHub</a>
+      
+        <a href="/rss/">RSS</a>
+      
+    </div>
+    
+  </div>
+</footer>
+
+
+  
+  <button type="button" class="ck-back2top" id="ck-back2top" aria-label="回到頂部" title="回到頂部">
+    <span aria-hidden="true">↑</span>
+    <span class="ck-back2top-pct ck-mono" id="ck-back2top-pct">0%</span>
+  </button>
+  
+
+  
+  <div class="ck-search-modal" id="ck-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜尋文章">
+    <div class="ck-search-backdrop" data-close-search></div>
+    <div class="ck-search-panel">
+      <div class="ck-search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ck-search-input" type="search" placeholder="搜尋標題、#標籤、分類或內文（支援多關鍵字）…" autocomplete="off">
+        <button type="button" class="ck-search-esc" data-close-search>ESC</button>
+      </div>
+      <div id="ck-search-results" class="ck-search-results">
+        <p class="ck-search-hint">輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）</p>
+      </div>
+    </div>
+  </div>
+  
+
+  
+  <div class="ck-lightbox" id="ck-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <img id="ck-lightbox-img" src="" alt="">
+  </div>
+  
+
+  <script id="ck-config" type="application/json">{"searchPath":"/search.xml","searchHint":"輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）","searchEmpty":"找不到符合的文章","codeCopy":true,"codeCopyLabel":"複製","codeCopiedLabel":"已複製 ✓","codeLanguage":true,"codeFold":true,"codeFoldHeight":500,"codeFoldLabel":"展開程式碼","headingAnchor":true,"outdatedEnable":true,"outdatedDays":365,"outdatedPrefix":"本文最後更新於 ","outdatedSuffix":"，部分工具版本或操作步驟可能已有變動。","imageZoom":true,"imageCaption":true,"readingProgress":true,"shareCopiedLabel":"已複製連結 ✓","shareMdCopiedLabel":"已複製 Markdown ✓","back2top":true,"back2topPercent":true,"mermaidEnable":true,"mermaidCdn":"https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs","mermaidThemeLight":"neutral","mermaidThemeDark":"dark","panguEnable":true,"panguCdn":"https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js","quicklinkEnable":true,"quicklinkCdn":"https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js","quicklinkDelay":true,"quicklinkTimeout":3000,"announcementKey":"","darkModeEnable":true,"darkModeDefault":"auto"}</script>
+  <script defer src="/js/calmkoala.js"></script>
+  
+  
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3427004e767c4897aaca21b358ef1dc2"}'></script>
+  
+  
+  
+  
+  
+  
 </body>
 </html>

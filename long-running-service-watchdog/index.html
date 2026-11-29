@@ -1,25 +1,45 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const enable = true;
+        const def = "auto";
+        let t = def === 'dark' ? 'dark' : 'light';
+        if (enable) {
+          const saved = localStorage.getItem('ck-theme');
+          if (saved === 'dark' || saved === 'light') t = saved;
+          else if (def === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  
+  <title>一個人也需要 SRE | CalmKoala</title>
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
+  <meta name="keywords" content="DevOps, 自動化, 系統設計">
+  
+  
+  <meta name="follow.it-verification-code" content="K1Pl2yAYjgGPDb8P5tUf">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
-  <link rel="mask-icon" href="/images/koala-mono.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.pingchun.me","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":true,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
-
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="mask-icon" href="/images/koala-mono.svg" color="#2a645b">
+  <link rel="alternate" type="application/atom+xml" title="CalmKoala" href="/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="/long-running-service-watchdog/index.md">
+  
+  <link rel="canonical" href="https://blog.pingchun.me/long-running-service-watchdog/">
+  
+  
     <meta name="description" content="常駐 AI 助理無聲消失 16 小時後，替它補上自動重啟、外部心跳監控與開機自啟三層防線，才發現這些做法本來就是 SRE 的日常。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="一個人也需要 SRE">
@@ -36,289 +56,138 @@
 <meta property="article:tag" content="自動化">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://blog.pingchun.me/og/long-running-service-watchdog.png">
-
-
-<link rel="canonical" href="https://blog.pingchun.me/long-running-service-watchdog/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://blog.pingchun.me/long-running-service-watchdog/","path":"/long-running-service-watchdog/","title":"一個人也需要 SRE"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>一個人也需要 SRE | CalmKoala</title>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一個人也需要 SRE","url":"https://blog.pingchun.me/long-running-service-watchdog/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/long-running-service-watchdog/"},"description":"常駐 AI 助理無聲消失 16 小時後，替它補上自動重啟、外部心跳監控與開機自啟三層防線，才發現這些做法本來就是 SRE 的日常。","datePublished":"2026-07-12T00:00:00.000Z","dateModified":"2026-07-12T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/long-running-service-watchdog.png","keywords":["DevOps","自動化","系統設計"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CalmKoala","item":"https://blog.pingchun.me/"},{"@type":"ListItem","position":2,"name":"學習筆記","item":"https://blog.pingchun.me/categories/study-notes/"},{"@type":"ListItem","position":3,"name":"一個人也需要 SRE","item":"https://blog.pingchun.me/long-running-service-watchdog/"}]}</script>
+  
+  <link rel="stylesheet" href="/css/calmkoala.css">
+  
+  <style>:root{--ck-font-size:16px;--ck-prose-size:1.02rem;--ck-line-height:1.85;--ck-shell-width:1120px;--ck-article-width:740px}</style>
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="ck-exturl">
   
 
-
-
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{&quot;token&quot;: &quot;3427004e767c4897aaca21b358ef1dc2&quot;}'></script>
-
-
-
-
-
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js" integrity="sha256-kRsxecBnwG6mULFPe2E6UKnNm8XfDOuDwCOprjLZuX8=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
-  <script src="/js/third-party/tags/mermaid.js" defer></script>
-
-
-
-
-
-  
-
-
-
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
-  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":false,"archive":false,"delay":true,"timeout":3000,"priority":true,"url":"https://blog.pingchun.me/long-running-service-watchdog/"}</script>
-  <script src="/js/third-party/quicklink.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一個人也需要 SRE","url":"https://blog.pingchun.me/long-running-service-watchdog/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/long-running-service-watchdog/"},"description":"常駐 AI 助理無聲消失 16 小時後，替它補上自動重啟、外部心跳監控與開機自啟三層防線，才發現這些做法本來就是 SRE 的日常。","datePublished":"2026-07-12T00:00:00.000Z","dateModified":"2026-07-12T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/long-running-service-watchdog.png","keywords":["DevOps","自動化","系統設計"]}</script>
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="CalmKoala" type="application/atom+xml">
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
-      <i class="fa fa-search fa-fw fa-lg"></i>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">CalmKoala</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">One is never too old to learn</p>
-  </div>
-
-  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
-      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-系列"><a href="/series/" rel="section"><i class="fa fa-layer-group fa-fw"></i>系列</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類<span class="badge">12</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>標籤<span class="badge">15</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔<span class="badge">21</span></a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜尋
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  
-  <template id="search-popup-template"><div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="搜尋..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div></template>
-
-</header>
+<header class="ck-header">
+  <div class="ck-header-inner">
+    <div class="ck-brand-group">
+      <a class="ck-brand" href="/">
         
-  
-  <aside class="sidebar">
+          <img class="ck-brand-avatar" src="/images/avatar.svg" alt="CalmKoala" width="32" height="32">
+        
+        <span class="ck-brand-name">CalmKoala</span>
+      </a>
+      
+        <span class="ck-brand-sep" aria-hidden="true">/</span>
+        <span class="ck-brand-sub">One is never too old to learn</span>
+      
+    </div>
 
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目錄
-        </li>
-        <li class="sidebar-nav-overview">
-          本站概要
-        </li>
-      </ul>
+    <div class="ck-header-right">
+      <nav class="ck-nav" aria-label="主導覽">
+        
+          <a class="ck-nav-link" href="/">文章</a>
+        
+          <a class="ck-nav-link" href="/series/">系列</a>
+        
+          <a class="ck-nav-link" href="/archives/">歸檔</a>
+        
+          <a class="ck-nav-link" href="/about/">關於</a>
+        
+      </nav>
 
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E5%88%86%E6%B8%85%E6%A5%9A%EF%BC%8C%E5%AE%83%E6%9C%83%E6%80%8E%E9%BA%BC%E6%AD%BB"><span class="nav-number">1.</span> <span class="nav-text">先分清楚，它會怎麼死</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%8B%E9%96%80%E7%9A%84%E4%BA%BA%EF%BC%8C%E4%B8%8D%E8%83%BD%E7%9D%A1%E5%9C%A8%E5%B1%8B%E8%A3%A1"><span class="nav-number">2.</span> <span class="nav-text">看門的人，不能睡在屋裡</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E5%B1%A4-%E7%AE%A1%E7%90%86%E5%93%A1%EF%BC%9A%E5%80%92%E4%BA%86%E5%B0%B1%E6%89%B6%E5%AE%83%E8%B5%B7%E4%BE%86"><span class="nav-number">3.</span> <span class="nav-text">第一層 管理員：倒了就扶它起來</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E5%B1%A4-%E5%93%A8%E5%85%B5%EF%BC%9A%E7%AB%99%E5%9C%A8%E9%96%80%E5%A4%96%E6%95%B2%E9%96%80"><span class="nav-number">4.</span> <span class="nav-text">第二層 哨兵：站在門外敲門</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E5%B1%A4-%E9%96%8B%E6%A9%9F%E8%87%AA%E5%95%9F%EF%BC%9A%E5%81%9C%E9%9B%BB%E5%BE%8C%E5%8F%AB%E9%86%92%E5%A4%A7%E5%AE%B6"><span class="nav-number">5.</span> <span class="nav-text">第三層 開機自啟：停電後叫醒大家</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AA%B0%E4%BE%86%E7%9C%8B%E5%AE%88%E7%9C%8B%E5%AE%88%E8%80%85%EF%BC%9F"><span class="nav-number">6.</span> <span class="nav-text">誰來看守看守者？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%99%E6%95%B4%E5%A5%97%E6%97%A9%E5%B0%B1%E6%9C%89%E5%90%8D%E5%AD%97"><span class="nav-number">7.</span> <span class="nav-text">這整套早就有名字</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E5%BE%8C"><span class="nav-number">8.</span> <span class="nav-text">最後</span></a></li></ol></div>
-        </div>
-        <!--/noindex-->
+      <div class="ck-header-actions">
+        
+        <button type="button" class="ck-tool-btn" id="ck-search-btn" aria-label="搜尋文章" title="搜尋文章 (⌘K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        
 
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="PingChun"
-      src="/images/avatar.png">
-  <p class="site-author-name" itemprop="name">PingChun</p>
-  <div class="site-description" itemprop="description">後端工程師<br> 寫程式學習筆記，以及 AI 工具、框架的觀察</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">21</span>
-          <span class="site-state-item-name">文章</span>
-        </a>
+        
+        <button type="button" class="ck-tool-btn" id="ck-theme-toggle" aria-label="切換深淺色模式" title="切換深淺色模式">
+          <svg class="ck-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ck-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        
+
+        <button type="button" class="ck-tool-btn ck-menu-toggle" id="ck-menu-toggle" aria-label="開啟選單" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">12</span>
-        <span class="site-state-item-name">分類</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">15</span>
-        <span class="site-state-item-name">標籤</span></a>
-      </div>
+    </div>
+  </div>
+  <div class="ck-masthead-rule" aria-hidden="true"></div>
+
+  <nav class="ck-mobile-nav" id="ck-mobile-nav" hidden aria-label="手機導覽">
+    
+      <a class="ck-mobile-nav-link" href="/">文章</a>
+    
+      <a class="ck-mobile-nav-link" href="/series/">系列</a>
+    
+      <a class="ck-mobile-nav-link" href="/archives/">歸檔</a>
+    
+      <a class="ck-mobile-nav-link" href="/about/">關於</a>
+    
   </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://www.threads.net/@ping_chun_chung" title="Threads → https:&#x2F;&#x2F;www.threads.net&#x2F;@ping_chun_chung" rel="noopener me" target="_blank"><i class="fab fa-threads fa-fw"></i>Threads</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="https://github.com/PingChunChung" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;PingChunChung" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
+</header>
 
-<div class="links-of-blogroll motion-element sidebar-series">
-  <div class="links-of-blogroll-title">
-    <i class="fa fa-layer-group fa-fw" aria-hidden="true"></i>
-    <a href="/series/">系列文章</a>
-  </div>
-  <ul class="sidebar-series-list">
-      <li>
-        <a href="/series/#series-b5c9fc19">
-          <span class="sidebar-series-name">讓 AI 打殺戮尖塔 2</span>
-          <span class="sidebar-series-badge">1</span>
-        </a>
-      </li>
-  </ul>
-</div>
+  <main class="ck-main">
+    
+
+<div class="ck-reading-progress" id="ck-reading-progress" aria-hidden="true"></div>
 
 
+<div class="ck-article-shell has-toc">
+  <article class="ck-article post-block">
+    
+    <div class="ck-breadcrumb">
+      <a href="/">← 文章列表</a>
+      
+        <span class="ck-dot">/</span>
+        
+          
+          <a href="/categories/study-notes/">學習筆記</a>
+        
+          <span class="ck-dot">›</span>
+          <a href="/categories/study-notes/%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/">系統設計</a>
+        
+      
+      
+    </div>
+    
 
-        </div>
+    <header class="ck-article-header">
+      <div class="ck-article-meta">
+        <time class="ck-mono" datetime="2026-07-12">2026-07-12</time>
+        
+        
+          <span class="ck-dot">·</span>
+          <span>4k 字</span>
+        
+        
       </div>
-    </div>
+      <h1 class="ck-article-title">一個人也需要 SRE</h1>
+      
+        <p class="ck-article-subtitle">服務無聲消失了 16 小時，逼我替它補上自動重啟、外部心跳與開機自啟。查完才發現，這些問題早就是 SRE 的日常。</p>
+      
+      
+    </header>
 
     
-  </aside>
-
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
-    <link itemprop="mainEntityOfPage" href="https://blog.pingchun.me/long-running-service-watchdog/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.png">
-      <meta itemprop="name" content="PingChun">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="CalmKoala">
-      <meta itemprop="description" content="後端工程師<br> 寫程式學習筆記，以及 AI 工具、框架的觀察">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="一個人也需要 SRE | CalmKoala">
-      <meta itemprop="description" content="常駐 AI 助理無聲消失 16 小時後，替它補上自動重啟、外部心跳監控與開機自啟三層防線，才發現這些做法本來就是 SRE 的日常。">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          一個人也需要 SRE
-        </h1>
-          <p class="post-subtitle" itemprop="alternativeHeadline">服務無聲消失了 16 小時，逼我替它補上自動重啟、外部心跳與開機自啟。查完才發現，這些問題早就是 SRE 的日常。</p>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">發表於</span>
-
-      <time title="創建時間：2026-07-12 08:00:00" itemprop="dateCreated datePublished" datetime="2026-07-12T08:00:00+08:00">2026-07-12</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分類於</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/study-notes/" itemprop="url" rel="index"><span itemprop="name">學習筆記</span></a>
-        </span>
-          ，
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/study-notes/%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/" itemprop="url" rel="index"><span itemprop="name">系統設計</span></a>
-        </span>
-    </span>
-
-  
-
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="文章字數">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">文章字數：</span>
-      <span>4k</span>
-    </span>
-    <span class="post-meta-item" title="所需閱讀時間">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>13 分鐘</span>
-    </span>
-</div>
-
-        </div>
-      </header>
+    <div class="ck-outdated-notice" id="ck-outdated-notice" data-outdated-date="2026-07-12" hidden></div>
+    
 
     
+    <details class="ck-toc-mobile">
+      <summary>本頁目錄</summary>
+      <div class="ck-toc-mobile-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%88%86%E6%B8%85%E6%A5%9A%EF%BC%8C%E5%AE%83%E6%9C%83%E6%80%8E%E9%BA%BC%E6%AD%BB"><span class="toc-text">先分清楚，它會怎麼死</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9C%8B%E9%96%80%E7%9A%84%E4%BA%BA%EF%BC%8C%E4%B8%8D%E8%83%BD%E7%9D%A1%E5%9C%A8%E5%B1%8B%E8%A3%A1"><span class="toc-text">看門的人，不能睡在屋裡</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E5%B1%A4-%E7%AE%A1%E7%90%86%E5%93%A1%EF%BC%9A%E5%80%92%E4%BA%86%E5%B0%B1%E6%89%B6%E5%AE%83%E8%B5%B7%E4%BE%86"><span class="toc-text">第一層 管理員：倒了就扶它起來</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E5%B1%A4-%E5%93%A8%E5%85%B5%EF%BC%9A%E7%AB%99%E5%9C%A8%E9%96%80%E5%A4%96%E6%95%B2%E9%96%80"><span class="toc-text">第二層 哨兵：站在門外敲門</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E5%B1%A4-%E9%96%8B%E6%A9%9F%E8%87%AA%E5%95%9F%EF%BC%9A%E5%81%9C%E9%9B%BB%E5%BE%8C%E5%8F%AB%E9%86%92%E5%A4%A7%E5%AE%B6"><span class="toc-text">第三層 開機自啟：停電後叫醒大家</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AA%B0%E4%BE%86%E7%9C%8B%E5%AE%88%E7%9C%8B%E5%AE%88%E8%80%85%EF%BC%9F"><span class="toc-text">誰來看守看守者？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%99%E6%95%B4%E5%A5%97%E6%97%A9%E5%B0%B1%E6%9C%89%E5%90%8D%E5%AD%97"><span class="toc-text">這整套早就有名字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%80%E5%BE%8C"><span class="toc-text">最後</span></a></li></ol></div>
+    </details>
     
-    
-    <div class="post-body" itemprop="articleBody"><p>我有一個常駐的 AI 助理 bot，平常會主動推播提醒、報告工作進度，<del>偶爾覺得它有點吵</del>。某天下午我要重啟它裝新功能，才發現它消失了一陣子。log 最後一行停在前一天早上十點多，沒報錯，也沒留下半點線索，就這樣安靜地不見了 16 個小時。事後推測應該是機器重開的時候沒有一起把服務重啟。</p>
+
+    <div class="post-body ck-prose">
+      <p>我有一個常駐的 AI 助理 bot，平常會主動推播提醒、報告工作進度，<del>偶爾覺得它有點吵</del>。某天下午我要重啟它裝新功能，才發現它消失了一陣子。log 最後一行停在前一天早上十點多，沒報錯，也沒留下半點線索，就這樣安靜地不見了 16 個小時。事後推測應該是機器重開的時候沒有一起把服務重啟。</p>
 <p>這讓我開始思考一個問題：要是哪天換別的原因害它死掉，我會不會一樣過了半天才發現？畢竟我平常只有在它跳出訊息的時候去確認，它沒跳訊息的時候我不會特別去看它，所以很難發現它掛了。</p>
 <p>我養這個 bot，本來就是想少花點精力在日常瑣事上。要是反過來得每天盯它有沒有在做事，那反而本末倒置。所以我幫它補了一套三層防線，還在查資料時撞到一件好笑的事。</p>
 <span id="more"></span>
@@ -337,17 +206,12 @@
 <h2 id="看門的人，不能睡在屋裡"><a href="#看門的人，不能睡在屋裡" class="headerlink" title="看門的人，不能睡在屋裡"></a>看門的人，不能睡在屋裡</h2><p>先講一個你家就有的東西：煙霧偵測器。</p>
 <p>它為什麼裝在天花板、還自己帶一顆電池？因為如果它只靠家裡的電路，哪天電線走火、跳電了，它剛好跟著斷電，火最大的那一刻它已經睡死了。它至少要有獨立的備援電源，不能在房子跳電時跟著完全失效。</p>
 <p>長駐服務的守護也是同一句話：監測一個東西的機制，不能跟那個東西一起死。管理員可以跟服務住在同一台機器，但外部心跳監控得站到主機外面；開機自啟則交給作業系統。三層不是整齊的一圈包一圈，比較像一條恢復鏈，再加上一條獨立的報警線：</p>
-<pre>
-<code class="mermaid">
-
-flowchart LR
+<pre class="mermaid-block"><code class="mermaid">flowchart LR
   OS[第三層：作業系統開機自啟] --&gt; SUP[第一層：服務管理員]
   SUP --&gt;|啟動與監督| SVC([長駐服務])
   SUP -.異常退出後重啟.-&gt; SVC
   SVC --&gt;|完成工作後定時打卡| HC[第二層：外部心跳監控]
-  HC --&gt;|逾時告警| YOU([你的手機])
-</code>
-</pre>
+  HC --&gt;|逾時告警| YOU([你的手機])</code></pre>
 
 <h2 id="第一層-管理員：倒了就扶它起來"><a href="#第一層-管理員：倒了就扶它起來" class="headerlink" title="第一層 管理員：倒了就扶它起來"></a>第一層 管理員：倒了就扶它起來</h2><p>先接最單純的死法，自己把遺書寫好的死法。</p>
 <p>這邊的處理方法很簡單，就是不要讓服務「自己跑」，我們在它旁邊派一個管理員，服務一倒就把它扶起來。</p>
@@ -378,165 +242,153 @@ flowchart LR
 <section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/telegram-message-formatting/"><span class="related-post-title">Telegram 訊息加了格式，怎麼就送不出去了？</span><span class="related-post-meta">開發 · 2026-10-10</span></a></li><li><a class="related-post-card" href="/release-notes-from-commits/"><span class="related-post-title">版本說明，別再發版時才重寫</span><span class="related-post-meta">工具 · 2026-09-12</span></a></li><li><a class="related-post-card" href="/when-multi-agent-works/"><span class="related-post-title">一個 AI agent 做不好，多開幾個就會比較好嗎？</span><span class="related-post-meta">AI · 2026-08-15</span></a></li></ul></section>
     </div>
 
-    
-    
-    
-
-    <footer class="post-footer">
-<div class="post-share-bar" aria-label="分享文章">
-  <a class="post-share-btn" href="https://www.threads.net/intent/post?text=%E4%B8%80%E5%80%8B%E4%BA%BA%E4%B9%9F%E9%9C%80%E8%A6%81%20SRE%20https%3A%2F%2Fblog.pingchun.me%2Flong-running-service-watchdog%2F" target="_blank" rel="noopener noreferrer">
-    <i class="fab fa-threads" aria-hidden="true"></i>
-    <span>分享到 Threads</span>
-  </a>
-  <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/long-running-service-watchdog/">
-    <i class="fa fa-link" aria-hidden="true"></i>
-    <span>複製文章連結</span>
-  </button>
-</div>
-<script>
-(() => {
-  const btns = document.querySelectorAll('.post-copy-link');
-  for (const btn of btns) {
-    if (btn.dataset.bound) continue;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', async () => {
-      const url = btn.dataset.url || location.href;
-      const label = btn.querySelector('span');
-      const prev = label.textContent;
-      try {
-        await navigator.clipboard.writeText(url);
-      } catch {
-        const input = document.createElement('input');
-        input.value = url;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        input.remove();
-      }
-      btn.classList.add('is-copied');
-      label.textContent = '已複製連結 ✓';
-      setTimeout(() => {
-        btn.classList.remove('is-copied');
-        label.textContent = prev;
-      }, 2000);
-    });
-  }
-})();
-</script>
-
-          <div class="followme">
-  <span>歡迎關注我的其它發布渠道</span>
-
-  <div class="social-list">
-
-      <div class="social-item">
-          <a target="_blank" class="social-link" href="https://www.threads.net/@ping_chun_chung">
-            <span class="icon">
-              <i class="fab fa-threads"></i>
-            </span>
-
-            <span class="label">Threads</span>
-          </a>
-      </div>
-
-      <div class="social-item">
-          <a target="_blank" class="social-link" href="/atom.xml">
-            <span class="icon">
-              <i class="fa fa-rss"></i>
-            </span>
-
-            <span class="label">RSS</span>
-          </a>
-      </div>
-  </div>
-</div>
-
-          <div class="post-tags">
-              <a href="/tags/DevOps/" rel="tag"># DevOps</a>
-              <a href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96/" rel="tag"># 自動化</a>
-              <a href="/tags/%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/" rel="tag"># 系統設計</a>
-          </div>
-
+    <footer class="post-footer ck-article-footer">
+      
+      <div class="post-tags">
         
+          <a href="/tags/DevOps/">#DevOps</a>
+        
+          <a href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96/">#自動化</a>
+        
+          <a href="/tags/%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88/">#系統設計</a>
+        
+      </div>
+      
 
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/ffmpeg-frames-to-data/" rel="prev" title="把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識">
-                  <i class="fa fa-angle-left"></i> 把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/subscription-cli-always-on-agent/" rel="next" title="CLI 也能當 AI agent 的後端">
-                  CLI 也能當 AI agent 的後端 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
+      
+
+      
+      <div class="post-share-bar" aria-label="分享文章">
+        
+        <a class="post-share-btn" href="https://www.threads.net/intent/post?text=%E4%B8%80%E5%80%8B%E4%BA%BA%E4%B9%9F%E9%9C%80%E8%A6%81%20SRE%20https%3A%2F%2Fblog.pingchun.me%2Flong-running-service-watchdog%2F" target="_blank" rel="noopener noreferrer">
+          <span>分享到 Threads</span>
+        </a>
+        
+        
+        <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/long-running-service-watchdog/">
+          <span>複製文章連結</span>
+        </button>
+        
+        
+        <button type="button" class="post-share-btn post-copy-md" data-md-url="/long-running-service-watchdog/index.md">
+          <span>複製 Markdown</span>
+        </button>
+        
+      </div>
+      
+
+      
+      
+<section class="ck-subscribe ck-subscribe-post" aria-label="訂閱新文章">
+  <h2 class="ck-subscribe-title">訂閱新文章</h2>
+  
+    <p class="ck-subscribe-desc">有新文章時寄信通知，不發廢信。</p>
+  
+  
+    <form class="ck-subscribe-form" action="https://api.follow.it/subscription-form/QnRQcXJsMFpkVHJtdWd5Y0Zrc0U3aXAvUFR1QTJuMnU2UGZiNUFJbGdpTW5GQUZFbGs1RWNtSmduc3RRd1Z1YitSdUc4Vzl4dlRLSVBsdVVKZXBkck5nTld0WFFjcXNJKy9CQVpYSSt4VVVseUpudDZ3Z2c2bHRlV0F5bWJFK2x8ck1MaysyUERCS1ZNY0JDODNwaDZSVTJJMXVyMC9CUHNDSjV0YWZpM2lpRT0=/8" method="post" target="_blank" rel="noopener noreferrer">
+      <input type="email" name="email" required spellcheck="false" placeholder="your@email.com" aria-label="Email">
+      <button type="submit">訂閱</button>
+    </form>
+  
+</section>
+
+
+      
+
+      
+      <nav class="post-nav" aria-label="前後篇文章">
+        <div class="post-nav-item">
+          
+            <a href="/subscription-cli-always-on-agent/" rel="prev">← CLI 也能當 AI agent 的後端</a>
+          
+        </div>
+        <div class="post-nav-item post-nav-next">
+          
+            <a href="/ffmpeg-frames-to-data/" rel="next">把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識 →</a>
+          
+        </div>
+      </nav>
+      
+
+      
+      <section class="ck-comments" aria-label="留言區">
+        <div class="comments giscus-container" data-giscus="{&#34;data-repo&#34;:&#34;CalmKoala/blog-comments&#34;,&#34;data-repo-id&#34;:&#34;R_kgDOSW-rXw&#34;,&#34;data-category&#34;:&#34;Announcements&#34;,&#34;data-category-id&#34;:&#34;DIC_kwDOSW-rX84DL22a&#34;,&#34;data-mapping&#34;:&#34;pathname&#34;,&#34;data-strict&#34;:&#34;1&#34;,&#34;data-reactions-enabled&#34;:&#34;1&#34;,&#34;data-emit-metadata&#34;:&#34;0&#34;,&#34;data-input-position&#34;:&#34;top&#34;,&#34;data-theme&#34;:&#34;preferred_color_scheme&#34;,&#34;data-lang&#34;:&#34;zh-TW&#34;,&#34;data-loading&#34;:&#34;lazy&#34;,&#34;crossorigin&#34;:&#34;anonymous&#34;}"></div>
+      </section>
+      
     </footer>
   </article>
-</div>
-
-
-
-
-
-
-    <div class="comments giscus-container"></div>
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2023 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">PingChun</span>
-  </div>
-<div class="wordcount">
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-line"></i>
-    </span>
-    <span title="總字數">70k</span>
-  </span>
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="所需總閱讀時間">3:53</span>
-  </span>
-</div>
-
-    </div>
-  </footer>
 
   
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-  </div>
-  <div class="back-to-top" role="button" aria-label="回到頂端">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
+  <aside class="ck-toc-aside" aria-label="本頁目錄">
+    <div class="ck-toc-sticky">
+      <div class="ck-toc-heading">本頁目錄</div>
+      <div class="ck-toc-nav" id="ck-toc-nav">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%88%86%E6%B8%85%E6%A5%9A%EF%BC%8C%E5%AE%83%E6%9C%83%E6%80%8E%E9%BA%BC%E6%AD%BB"><span class="toc-text">先分清楚，它會怎麼死</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9C%8B%E9%96%80%E7%9A%84%E4%BA%BA%EF%BC%8C%E4%B8%8D%E8%83%BD%E7%9D%A1%E5%9C%A8%E5%B1%8B%E8%A3%A1"><span class="toc-text">看門的人，不能睡在屋裡</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E5%B1%A4-%E7%AE%A1%E7%90%86%E5%93%A1%EF%BC%9A%E5%80%92%E4%BA%86%E5%B0%B1%E6%89%B6%E5%AE%83%E8%B5%B7%E4%BE%86"><span class="toc-text">第一層 管理員：倒了就扶它起來</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E5%B1%A4-%E5%93%A8%E5%85%B5%EF%BC%9A%E7%AB%99%E5%9C%A8%E9%96%80%E5%A4%96%E6%95%B2%E9%96%80"><span class="toc-text">第二層 哨兵：站在門外敲門</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E5%B1%A4-%E9%96%8B%E6%A9%9F%E8%87%AA%E5%95%9F%EF%BC%9A%E5%81%9C%E9%9B%BB%E5%BE%8C%E5%8F%AB%E9%86%92%E5%A4%A7%E5%AE%B6"><span class="toc-text">第三層 開機自啟：停電後叫醒大家</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AA%B0%E4%BE%86%E7%9C%8B%E5%AE%88%E7%9C%8B%E5%AE%88%E8%80%85%EF%BC%9F"><span class="toc-text">誰來看守看守者？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%99%E6%95%B4%E5%A5%97%E6%97%A9%E5%B0%B1%E6%9C%89%E5%90%8D%E5%AD%97"><span class="toc-text">這整套早就有名字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%80%E5%BE%8C"><span class="toc-text">最後</span></a></li></ol>
+      </div>
+    </div>
+  </aside>
+  
+</div>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-<script>
-document.addEventListener('page:loaded', async () => {
-  if (!CONFIG.page.comments) return;
-  await NexT.utils.loadComments('.giscus-container');
-  await NexT.utils.getScript('https://giscus.app/client.js', {
-    attributes: Object.assign({ async: true }, {"data-repo":"CalmKoala/blog-comments","data-repo-id":"R_kgDOSW-rXw","data-category":"Announcements","data-category-id":"DIC_kwDOSW-rX84DL22a","data-mapping":"pathname","data-strict":"1","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-theme":"preferred_color_scheme","data-lang":"zh-TW","data-loading":"lazy","crossorigin":"anonymous"}),
-    parentNode: document.querySelector('.giscus-container')
-  });
-});
-</script>
+  </main>
+  
+<footer class="ck-footer">
+  <div class="ck-footer-inner">
+    <p class="ck-footer-copy">© 2023–2026 PingChun · CalmKoala</p>
+    
+    <div class="ck-footer-links">
+      
+        <a href="https://www.threads.net/@ping_chun_chung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>Threads</a>
+      
+        <a href="https://github.com/PingChunChung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>GitHub</a>
+      
+        <a href="/rss/">RSS</a>
+      
+    </div>
+    
+  </div>
+</footer>
+
+
+  
+  <button type="button" class="ck-back2top" id="ck-back2top" aria-label="回到頂部" title="回到頂部">
+    <span aria-hidden="true">↑</span>
+    <span class="ck-back2top-pct ck-mono" id="ck-back2top-pct">0%</span>
+  </button>
+  
+
+  
+  <div class="ck-search-modal" id="ck-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜尋文章">
+    <div class="ck-search-backdrop" data-close-search></div>
+    <div class="ck-search-panel">
+      <div class="ck-search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ck-search-input" type="search" placeholder="搜尋標題、#標籤、分類或內文（支援多關鍵字）…" autocomplete="off">
+        <button type="button" class="ck-search-esc" data-close-search>ESC</button>
+      </div>
+      <div id="ck-search-results" class="ck-search-results">
+        <p class="ck-search-hint">輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）</p>
+      </div>
+    </div>
+  </div>
+  
+
+  
+  <div class="ck-lightbox" id="ck-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <img id="ck-lightbox-img" src="" alt="">
+  </div>
+  
+
+  <script id="ck-config" type="application/json">{"searchPath":"/search.xml","searchHint":"輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）","searchEmpty":"找不到符合的文章","codeCopy":true,"codeCopyLabel":"複製","codeCopiedLabel":"已複製 ✓","codeLanguage":true,"codeFold":true,"codeFoldHeight":500,"codeFoldLabel":"展開程式碼","headingAnchor":true,"outdatedEnable":true,"outdatedDays":365,"outdatedPrefix":"本文最後更新於 ","outdatedSuffix":"，部分工具版本或操作步驟可能已有變動。","imageZoom":true,"imageCaption":true,"readingProgress":true,"shareCopiedLabel":"已複製連結 ✓","shareMdCopiedLabel":"已複製 Markdown ✓","back2top":true,"back2topPercent":true,"mermaidEnable":true,"mermaidCdn":"https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs","mermaidThemeLight":"neutral","mermaidThemeDark":"dark","panguEnable":true,"panguCdn":"https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js","quicklinkEnable":true,"quicklinkCdn":"https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js","quicklinkDelay":true,"quicklinkTimeout":3000,"announcementKey":"","darkModeEnable":true,"darkModeDefault":"auto"}</script>
+  <script defer src="/js/calmkoala.js"></script>
+  
+  
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3427004e767c4897aaca21b358ef1dc2"}'></script>
+  
+  
+  
+  
+  
+  
 </body>
 </html>

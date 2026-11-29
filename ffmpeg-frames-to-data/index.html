@@ -1,25 +1,45 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const enable = true;
+        const def = "auto";
+        let t = def === 'dark' ? 'dark' : 'light';
+        if (enable) {
+          const saved = localStorage.getItem('ck-theme');
+          if (saved === 'dark' || saved === 'light') t = saved;
+          else if (def === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  
+  <title>把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識 | CalmKoala</title>
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
+  <meta name="keywords" content="AI, 自動化">
+  
+  
+  <meta name="follow.it-verification-code" content="K1Pl2yAYjgGPDb8P5tUf">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
-  <link rel="mask-icon" href="/images/koala-mono.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.pingchun.me","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":true,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
-
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="mask-icon" href="/images/koala-mono.svg" color="#2a645b">
+  <link rel="alternate" type="application/atom+xml" title="CalmKoala" href="/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="/ffmpeg-frames-to-data/index.md">
+  
+  <link rel="canonical" href="https://blog.pingchun.me/ffmpeg-frames-to-data/">
+  
+  
     <meta name="description" content="沒有匯出與 API 的 App 清單，改用螢幕錄影搭配 ffmpeg 抽影格再交給視覺模型逐張辨識，把兩段影片拆成 105 張圖整理出 108 筆資料。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識">
@@ -35,291 +55,139 @@
 <meta property="article:tag" content="自動化">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://blog.pingchun.me/og/ffmpeg-frames-to-data.png">
-
-
-<link rel="canonical" href="https://blog.pingchun.me/ffmpeg-frames-to-data/">
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://blog.pingchun.me/ffmpeg-frames-to-data/","path":"/ffmpeg-frames-to-data/","title":"把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識 | CalmKoala</title>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識","url":"https://blog.pingchun.me/ffmpeg-frames-to-data/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/ffmpeg-frames-to-data/"},"description":"沒有匯出與 API 的 App 清單，改用螢幕錄影搭配 ffmpeg 抽影格再交給視覺模型逐張辨識，把兩段影片拆成 105 張圖整理出 108 筆資料。","datePublished":"2026-07-05T00:00:00.000Z","dateModified":"2026-07-05T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/ffmpeg-frames-to-data.png","keywords":["AI","自動化"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CalmKoala","item":"https://blog.pingchun.me/"},{"@type":"ListItem","position":2,"name":"開發筆記","item":"https://blog.pingchun.me/categories/開發筆記/"},{"@type":"ListItem","position":3,"name":"把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識","item":"https://blog.pingchun.me/ffmpeg-frames-to-data/"}]}</script>
+  
+  <link rel="stylesheet" href="/css/calmkoala.css">
+  
+  <style>:root{--ck-font-size:16px;--ck-prose-size:1.02rem;--ck-line-height:1.85;--ck-shell-width:1120px;--ck-article-width:740px}</style>
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="ck-exturl">
   
 
-
-
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{&quot;token&quot;: &quot;3427004e767c4897aaca21b358ef1dc2&quot;}'></script>
-
-
-
-
-
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js" integrity="sha256-kRsxecBnwG6mULFPe2E6UKnNm8XfDOuDwCOprjLZuX8=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
-  <script src="/js/third-party/tags/mermaid.js" defer></script>
-
-
-
-
-
-  
-
-
-
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
-  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":false,"archive":false,"delay":true,"timeout":3000,"priority":true,"url":"https://blog.pingchun.me/ffmpeg-frames-to-data/"}</script>
-  <script src="/js/third-party/quicklink.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識","url":"https://blog.pingchun.me/ffmpeg-frames-to-data/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/ffmpeg-frames-to-data/"},"description":"沒有匯出與 API 的 App 清單，改用螢幕錄影搭配 ffmpeg 抽影格再交給視覺模型逐張辨識，把兩段影片拆成 105 張圖整理出 108 筆資料。","datePublished":"2026-07-05T00:00:00.000Z","dateModified":"2026-07-05T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/ffmpeg-frames-to-data.png","keywords":["AI","自動化"]}</script>
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="CalmKoala" type="application/atom+xml">
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
-      <i class="fa fa-search fa-fw fa-lg"></i>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">CalmKoala</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">One is never too old to learn</p>
-  </div>
-
-  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
-      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-系列"><a href="/series/" rel="section"><i class="fa fa-layer-group fa-fw"></i>系列</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類<span class="badge">12</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>標籤<span class="badge">15</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔<span class="badge">21</span></a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜尋
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  
-  <template id="search-popup-template"><div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="搜尋..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div></template>
-
-</header>
+<header class="ck-header">
+  <div class="ck-header-inner">
+    <div class="ck-brand-group">
+      <a class="ck-brand" href="/">
         
-  
-  <aside class="sidebar">
+          <img class="ck-brand-avatar" src="/images/avatar.svg" alt="CalmKoala" width="32" height="32">
+        
+        <span class="ck-brand-name">CalmKoala</span>
+      </a>
+      
+        <span class="ck-brand-sep" aria-hidden="true">/</span>
+        <span class="ck-brand-sub">One is never too old to learn</span>
+      
+    </div>
 
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目錄
-        </li>
-        <li class="sidebar-nav-overview">
-          本站概要
-        </li>
-      </ul>
+    <div class="ck-header-right">
+      <nav class="ck-nav" aria-label="主導覽">
+        
+          <a class="ck-nav-link" href="/">文章</a>
+        
+          <a class="ck-nav-link" href="/series/">系列</a>
+        
+          <a class="ck-nav-link" href="/archives/">歸檔</a>
+        
+          <a class="ck-nav-link" href="/about/">關於</a>
+        
+      </nav>
 
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E4%B8%8D%E7%9B%B4%E6%8E%A5%E6%8A%8A%E6%95%B4%E6%AE%B5%E5%BD%B1%E7%89%87%E4%BA%A4%E7%B5%A6-AI"><span class="nav-number">1.</span> <span class="nav-text">為什麼不直接把整段影片交給 AI</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8-ffmpeg-%E6%8A%BD%E5%87%BA%E9%9C%80%E8%A6%81%E7%9A%84%E5%BD%B1%E6%A0%BC"><span class="nav-number">2.</span> <span class="nav-text">用 ffmpeg 抽出需要的影格</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%93-AI-%E8%AE%80%E5%9C%96%E5%89%8D%EF%BC%8C%E5%85%88%E5%9B%BA%E5%AE%9A%E8%BC%B8%E5%87%BA%E6%AC%84%E4%BD%8D"><span class="nav-number">3.</span> <span class="nav-text">讓 AI 讀圖前，先固定輸出欄位</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%9D%91%E6%98%AF%E9%87%8D%E8%A4%87"><span class="nav-number">4.</span> <span class="nav-text">真正的坑是重複</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%99%E5%80%8B%E6%96%B9%E6%B3%95%E9%81%A9%E5%90%88%E4%BB%80%E9%BA%BC%E6%83%85%E5%A2%83"><span class="nav-number">5.</span> <span class="nav-text">這個方法適合什麼情境</span></a></li></ol></div>
-        </div>
-        <!--/noindex-->
+      <div class="ck-header-actions">
+        
+        <button type="button" class="ck-tool-btn" id="ck-search-btn" aria-label="搜尋文章" title="搜尋文章 (⌘K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        
 
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="PingChun"
-      src="/images/avatar.png">
-  <p class="site-author-name" itemprop="name">PingChun</p>
-  <div class="site-description" itemprop="description">後端工程師<br> 寫程式學習筆記，以及 AI 工具、框架的觀察</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">21</span>
-          <span class="site-state-item-name">文章</span>
-        </a>
+        
+        <button type="button" class="ck-tool-btn" id="ck-theme-toggle" aria-label="切換深淺色模式" title="切換深淺色模式">
+          <svg class="ck-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ck-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        
+
+        <button type="button" class="ck-tool-btn ck-menu-toggle" id="ck-menu-toggle" aria-label="開啟選單" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">12</span>
-        <span class="site-state-item-name">分類</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">15</span>
-        <span class="site-state-item-name">標籤</span></a>
-      </div>
+    </div>
+  </div>
+  <div class="ck-masthead-rule" aria-hidden="true"></div>
+
+  <nav class="ck-mobile-nav" id="ck-mobile-nav" hidden aria-label="手機導覽">
+    
+      <a class="ck-mobile-nav-link" href="/">文章</a>
+    
+      <a class="ck-mobile-nav-link" href="/series/">系列</a>
+    
+      <a class="ck-mobile-nav-link" href="/archives/">歸檔</a>
+    
+      <a class="ck-mobile-nav-link" href="/about/">關於</a>
+    
   </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://www.threads.net/@ping_chun_chung" title="Threads → https:&#x2F;&#x2F;www.threads.net&#x2F;@ping_chun_chung" rel="noopener me" target="_blank"><i class="fab fa-threads fa-fw"></i>Threads</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="https://github.com/PingChunChung" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;PingChunChung" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
+</header>
 
-<div class="links-of-blogroll motion-element sidebar-series">
-  <div class="links-of-blogroll-title">
-    <i class="fa fa-layer-group fa-fw" aria-hidden="true"></i>
-    <a href="/series/">系列文章</a>
-  </div>
-  <ul class="sidebar-series-list">
-      <li>
-        <a href="/series/#series-b5c9fc19">
-          <span class="sidebar-series-name">讓 AI 打殺戮尖塔 2</span>
-          <span class="sidebar-series-badge">1</span>
-        </a>
-      </li>
-  </ul>
-</div>
+  <main class="ck-main">
+    
+
+<div class="ck-reading-progress" id="ck-reading-progress" aria-hidden="true"></div>
 
 
+<div class="ck-article-shell has-toc">
+  <article class="ck-article post-block">
+    
+    <div class="ck-breadcrumb">
+      <a href="/">← 文章列表</a>
+      
+        <span class="ck-dot">/</span>
+        
+          
+          <a href="/categories/%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">開發筆記</a>
+        
+          <span class="ck-dot">›</span>
+          <a href="/categories/%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/%E5%B7%A5%E5%85%B7/">工具</a>
+        
+      
+      
+    </div>
+    
 
-        </div>
+    <header class="ck-article-header">
+      <div class="ck-article-meta">
+        <time class="ck-mono" datetime="2026-07-05">2026-07-05</time>
+        
+        
+          <span class="ck-dot">·</span>
+          <span>1.6k 字</span>
+        
+        
       </div>
-    </div>
+      <h1 class="ck-article-title">把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識</h1>
+      
+      
+    </header>
 
     
-  </aside>
-
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
-    <link itemprop="mainEntityOfPage" href="https://blog.pingchun.me/ffmpeg-frames-to-data/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.png">
-      <meta itemprop="name" content="PingChun">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="CalmKoala">
-      <meta itemprop="description" content="後端工程師<br> 寫程式學習筆記，以及 AI 工具、框架的觀察">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識 | CalmKoala">
-      <meta itemprop="description" content="沒有匯出與 API 的 App 清單，改用螢幕錄影搭配 ffmpeg 抽影格再交給視覺模型逐張辨識，把兩段影片拆成 105 張圖整理出 108 筆資料。">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">發表於</span>
-
-      <time title="創建時間：2026-07-05 08:00:00" itemprop="dateCreated datePublished" datetime="2026-07-05T08:00:00+08:00">2026-07-05</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分類於</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/" itemprop="url" rel="index"><span itemprop="name">開發筆記</span></a>
-        </span>
-          ，
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">工具</span></a>
-        </span>
-    </span>
-
-  
-
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="文章字數">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">文章字數：</span>
-      <span>1.6k</span>
-    </span>
-    <span class="post-meta-item" title="所需閱讀時間">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
-    </span>
-</div>
-
-        </div>
-      </header>
+    <div class="ck-outdated-notice" id="ck-outdated-notice" data-outdated-date="2026-07-05" hidden></div>
+    
 
     
+    <details class="ck-toc-mobile">
+      <summary>本頁目錄</summary>
+      <div class="ck-toc-mobile-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E4%B8%8D%E7%9B%B4%E6%8E%A5%E6%8A%8A%E6%95%B4%E6%AE%B5%E5%BD%B1%E7%89%87%E4%BA%A4%E7%B5%A6-AI"><span class="toc-text">為什麼不直接把整段影片交給 AI</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8-ffmpeg-%E6%8A%BD%E5%87%BA%E9%9C%80%E8%A6%81%E7%9A%84%E5%BD%B1%E6%A0%BC"><span class="toc-text">用 ffmpeg 抽出需要的影格</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%93-AI-%E8%AE%80%E5%9C%96%E5%89%8D%EF%BC%8C%E5%85%88%E5%9B%BA%E5%AE%9A%E8%BC%B8%E5%87%BA%E6%AC%84%E4%BD%8D"><span class="toc-text">讓 AI 讀圖前，先固定輸出欄位</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%9D%91%E6%98%AF%E9%87%8D%E8%A4%87"><span class="toc-text">真正的坑是重複</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%99%E5%80%8B%E6%96%B9%E6%B3%95%E9%81%A9%E5%90%88%E4%BB%80%E9%BA%BC%E6%83%85%E5%A2%83"><span class="toc-text">這個方法適合什麼情境</span></a></li></ol></div>
+    </details>
     
-    
-    <div class="post-body" itemprop="articleBody"><p>前陣子要整理某個 App 裡的一份清單，但這個 App 沒有匯出功能也沒有 API 可以用，唯一的辦法就是自己把畫面一直往下滑，再把幾百筆內容手動抄出來，懶人如我，當然不可能真的一筆一筆抄，看來這裡又是 AI 該發揮作用的地方了。</p>
+
+    <div class="post-body ck-prose">
+      <p>前陣子要整理某個 App 裡的一份清單，但這個 App 沒有匯出功能也沒有 API 可以用，唯一的辦法就是自己把畫面一直往下滑，再把幾百筆內容手動抄出來，懶人如我，當然不可能真的一筆一筆抄，看來這裡又是 AI 該發揮作用的地方了。</p>
 <p>最後我的作法是把清單從頭到尾螢幕錄影錄起來，再用 ffmpeg 抽出少量影格並輸出成圖片，交給有視覺能力的 AI 逐張辨識。兩段影片一共輸出 105 張圖片，最後整理出 108 筆資料。</p>
 <p>這個做法的重點不是「讓 AI 看影片」，而是把一個太大、太密集的輸入，拆成可控制、可檢查的小單位。</p>
-<p><img src="/images/ffmpeg-frames-pipeline.webp" alt="整條流程：錄影 → 抽影格 → AI 逐張讀 → 去重"></p>
+<p><img src="/images/ffmpeg-frames-pipeline.webp" alt="整條流程：錄影 → 抽影格 → AI 逐張讀 → 去重" loading="lazy" decoding="async"></p>
 <span id="more"></span>
 
 <h2 id="為什麼不直接把整段影片交給-AI"><a href="#為什麼不直接把整段影片交給-AI" class="headerlink" title="為什麼不直接把整段影片交給 AI"></a>為什麼不直接把整段影片交給 AI</h2><p>其實直接處理影片也不是完全不可行，但不適合這次的情境。</p>
@@ -338,171 +206,158 @@
 <p>逐張處理還有一個好處，圖片裡的文字被截斷或看不清楚時，可以把該筆標成低信心，留到最後人工確認。辨識結果不是一次產出就直接採用，而是保留回頭校對的入口。</p>
 <h2 id="真正的坑是重複"><a href="#真正的坑是重複" class="headerlink" title="真正的坑是重複"></a>真正的坑是重複</h2><p>滑動式錄影一定會讓相鄰圖片包含重疊內容。同一筆資料可能出現在連續兩三張圖片裡，如果把每次辨識結果都當成新資料，最後的筆數就會被灌水。</p>
 <p>所以 AI 讀完圖之後，還不能直接當成最終結果。要先用幾個相對穩定的欄位組成識別條件，例如日期加標題，再合併重複項目。如果遇到文字略有差異的結果，要回到原圖確認，不能只靠完全相同的字串去重。</p>
-<p><img src="/images/ffmpeg-frames-dedup.webp" alt="相鄰圖片內容重疊：同一筆資料出現在好幾張裡，挑 key 去重"></p>
+<p><img src="/images/ffmpeg-frames-dedup.webp" alt="相鄰圖片內容重疊：同一筆資料出現在好幾張裡，挑 key 去重" loading="lazy" decoding="async"></p>
 <h2 id="這個方法適合什麼情境"><a href="#這個方法適合什麼情境" class="headerlink" title="這個方法適合什麼情境"></a>這個方法適合什麼情境</h2><p>這套流程適合結構固定、文字清楚、可以慢慢捲動的清單頁面。前提是需要的欄位確實有出現在畫面上，視覺辨識只能讀取現有內容。它比較像一次性的資料救援，用少量人工校對，換掉幾百筆手抄工作。</p>
 <p>如果同一份資料會反覆處理，應該優先找正式匯出、API 或穩定的網頁資料來源。若畫面變化很快、文字模糊，或結果要求完全正確，單靠抽影格與視覺辨識也不夠。</p>
 <p>整個流程其實就是把影片先抽成圖片，讓 AI 讀出固定欄位，最後再把重複資料合併。拆開之後，哪一步出錯就回頭檢查哪一步，至少比把整段影片丟進去再等一個結果好處理。</p>
 <section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/subscription-cli-always-on-agent/"><span class="related-post-title">CLI 也能當 AI agent 的後端</span><span class="related-post-meta">AI · 2026-07-19</span></a></li><li><a class="related-post-card" href="/script-first/"><span class="related-post-title">重複的事，別每次都讓 AI 重做一遍</span><span class="related-post-meta">AI · 2026-06-14</span></a></li><li><a class="related-post-card" href="/release-notes-from-commits/"><span class="related-post-title">版本說明，別再發版時才重寫</span><span class="related-post-meta">工具 · 2026-09-12</span></a></li></ul></section>
     </div>
 
-    
-    
-    
-
-    <footer class="post-footer">
-<div class="post-share-bar" aria-label="分享文章">
-  <a class="post-share-btn" href="https://www.threads.net/intent/post?text=%E6%8A%8A%E8%9E%A2%E5%B9%95%E9%8C%84%E5%BD%B1%E8%A3%A1%E7%9A%84%E8%B3%87%E6%96%99%E6%8A%93%E5%87%BA%E4%BE%86%E2%80%94%E2%80%94ffmpeg%20%E6%8A%BD%E5%BD%B1%E6%A0%BC%20%2B%20%E8%A6%96%E8%A6%BA%E8%BE%A8%E8%AD%98%20https%3A%2F%2Fblog.pingchun.me%2Fffmpeg-frames-to-data%2F" target="_blank" rel="noopener noreferrer">
-    <i class="fab fa-threads" aria-hidden="true"></i>
-    <span>分享到 Threads</span>
-  </a>
-  <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/ffmpeg-frames-to-data/">
-    <i class="fa fa-link" aria-hidden="true"></i>
-    <span>複製文章連結</span>
-  </button>
-</div>
-<script>
-(() => {
-  const btns = document.querySelectorAll('.post-copy-link');
-  for (const btn of btns) {
-    if (btn.dataset.bound) continue;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', async () => {
-      const url = btn.dataset.url || location.href;
-      const label = btn.querySelector('span');
-      const prev = label.textContent;
-      try {
-        await navigator.clipboard.writeText(url);
-      } catch {
-        const input = document.createElement('input');
-        input.value = url;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        input.remove();
-      }
-      btn.classList.add('is-copied');
-      label.textContent = '已複製連結 ✓';
-      setTimeout(() => {
-        btn.classList.remove('is-copied');
-        label.textContent = prev;
-      }, 2000);
-    });
-  }
-})();
-</script>
-
-          <div class="followme">
-  <span>歡迎關注我的其它發布渠道</span>
-
-  <div class="social-list">
-
-      <div class="social-item">
-          <a target="_blank" class="social-link" href="https://www.threads.net/@ping_chun_chung">
-            <span class="icon">
-              <i class="fab fa-threads"></i>
-            </span>
-
-            <span class="label">Threads</span>
-          </a>
-      </div>
-
-      <div class="social-item">
-          <a target="_blank" class="social-link" href="/atom.xml">
-            <span class="icon">
-              <i class="fa fa-rss"></i>
-            </span>
-
-            <span class="label">RSS</span>
-          </a>
-      </div>
-  </div>
-</div>
-
-          <div class="post-tags">
-              <a href="/tags/AI/" rel="tag"># AI</a>
-              <a href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96/" rel="tag"># 自動化</a>
-          </div>
-
+    <footer class="post-footer ck-article-footer">
+      
+      <div class="post-tags">
         
+          <a href="/tags/AI/">#AI</a>
+        
+          <a href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96/">#自動化</a>
+        
+      </div>
+      
 
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/subprocess-cp950/" rel="prev" title="subprocess 在 Windows 的 cp950 編碼坑">
-                  <i class="fa fa-angle-left"></i> subprocess 在 Windows 的 cp950 編碼坑
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/long-running-service-watchdog/" rel="next" title="一個人也需要 SRE">
-                  一個人也需要 SRE <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
+      
+
+      
+      <div class="post-share-bar" aria-label="分享文章">
+        
+        <a class="post-share-btn" href="https://www.threads.net/intent/post?text=%E6%8A%8A%E8%9E%A2%E5%B9%95%E9%8C%84%E5%BD%B1%E8%A3%A1%E7%9A%84%E8%B3%87%E6%96%99%E6%8A%93%E5%87%BA%E4%BE%86%E2%80%94%E2%80%94ffmpeg%20%E6%8A%BD%E5%BD%B1%E6%A0%BC%20%2B%20%E8%A6%96%E8%A6%BA%E8%BE%A8%E8%AD%98%20https%3A%2F%2Fblog.pingchun.me%2Fffmpeg-frames-to-data%2F" target="_blank" rel="noopener noreferrer">
+          <span>分享到 Threads</span>
+        </a>
+        
+        
+        <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/ffmpeg-frames-to-data/">
+          <span>複製文章連結</span>
+        </button>
+        
+        
+        <button type="button" class="post-share-btn post-copy-md" data-md-url="/ffmpeg-frames-to-data/index.md">
+          <span>複製 Markdown</span>
+        </button>
+        
+      </div>
+      
+
+      
+      
+<section class="ck-subscribe ck-subscribe-post" aria-label="訂閱新文章">
+  <h2 class="ck-subscribe-title">訂閱新文章</h2>
+  
+    <p class="ck-subscribe-desc">有新文章時寄信通知，不發廢信。</p>
+  
+  
+    <form class="ck-subscribe-form" action="https://api.follow.it/subscription-form/QnRQcXJsMFpkVHJtdWd5Y0Zrc0U3aXAvUFR1QTJuMnU2UGZiNUFJbGdpTW5GQUZFbGs1RWNtSmduc3RRd1Z1YitSdUc4Vzl4dlRLSVBsdVVKZXBkck5nTld0WFFjcXNJKy9CQVpYSSt4VVVseUpudDZ3Z2c2bHRlV0F5bWJFK2x8ck1MaysyUERCS1ZNY0JDODNwaDZSVTJJMXVyMC9CUHNDSjV0YWZpM2lpRT0=/8" method="post" target="_blank" rel="noopener noreferrer">
+      <input type="email" name="email" required spellcheck="false" placeholder="your@email.com" aria-label="Email">
+      <button type="submit">訂閱</button>
+    </form>
+  
+</section>
+
+
+      
+
+      
+      <nav class="post-nav" aria-label="前後篇文章">
+        <div class="post-nav-item">
+          
+            <a href="/long-running-service-watchdog/" rel="prev">← 一個人也需要 SRE</a>
+          
+        </div>
+        <div class="post-nav-item post-nav-next">
+          
+            <a href="/subprocess-cp950/" rel="next">subprocess 在 Windows 的 cp950 編碼坑 →</a>
+          
+        </div>
+      </nav>
+      
+
+      
+      <section class="ck-comments" aria-label="留言區">
+        <div class="comments giscus-container" data-giscus="{&#34;data-repo&#34;:&#34;CalmKoala/blog-comments&#34;,&#34;data-repo-id&#34;:&#34;R_kgDOSW-rXw&#34;,&#34;data-category&#34;:&#34;Announcements&#34;,&#34;data-category-id&#34;:&#34;DIC_kwDOSW-rX84DL22a&#34;,&#34;data-mapping&#34;:&#34;pathname&#34;,&#34;data-strict&#34;:&#34;1&#34;,&#34;data-reactions-enabled&#34;:&#34;1&#34;,&#34;data-emit-metadata&#34;:&#34;0&#34;,&#34;data-input-position&#34;:&#34;top&#34;,&#34;data-theme&#34;:&#34;preferred_color_scheme&#34;,&#34;data-lang&#34;:&#34;zh-TW&#34;,&#34;data-loading&#34;:&#34;lazy&#34;,&#34;crossorigin&#34;:&#34;anonymous&#34;}"></div>
+      </section>
+      
     </footer>
   </article>
-</div>
-
-
-
-
-
-
-    <div class="comments giscus-container"></div>
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 2023 – 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">PingChun</span>
-  </div>
-<div class="wordcount">
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-line"></i>
-    </span>
-    <span title="總字數">70k</span>
-  </span>
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="所需總閱讀時間">3:53</span>
-  </span>
-</div>
-
-    </div>
-  </footer>
 
   
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-  </div>
-  <div class="back-to-top" role="button" aria-label="回到頂端">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
+  <aside class="ck-toc-aside" aria-label="本頁目錄">
+    <div class="ck-toc-sticky">
+      <div class="ck-toc-heading">本頁目錄</div>
+      <div class="ck-toc-nav" id="ck-toc-nav">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E4%B8%8D%E7%9B%B4%E6%8E%A5%E6%8A%8A%E6%95%B4%E6%AE%B5%E5%BD%B1%E7%89%87%E4%BA%A4%E7%B5%A6-AI"><span class="toc-text">為什麼不直接把整段影片交給 AI</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8-ffmpeg-%E6%8A%BD%E5%87%BA%E9%9C%80%E8%A6%81%E7%9A%84%E5%BD%B1%E6%A0%BC"><span class="toc-text">用 ffmpeg 抽出需要的影格</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%93-AI-%E8%AE%80%E5%9C%96%E5%89%8D%EF%BC%8C%E5%85%88%E5%9B%BA%E5%AE%9A%E8%BC%B8%E5%87%BA%E6%AC%84%E4%BD%8D"><span class="toc-text">讓 AI 讀圖前，先固定輸出欄位</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%9D%91%E6%98%AF%E9%87%8D%E8%A4%87"><span class="toc-text">真正的坑是重複</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%99%E5%80%8B%E6%96%B9%E6%B3%95%E9%81%A9%E5%90%88%E4%BB%80%E9%BA%BC%E6%83%85%E5%A2%83"><span class="toc-text">這個方法適合什麼情境</span></a></li></ol>
+      </div>
+    </div>
+  </aside>
+  
+</div>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-<script>
-document.addEventListener('page:loaded', async () => {
-  if (!CONFIG.page.comments) return;
-  await NexT.utils.loadComments('.giscus-container');
-  await NexT.utils.getScript('https://giscus.app/client.js', {
-    attributes: Object.assign({ async: true }, {"data-repo":"CalmKoala/blog-comments","data-repo-id":"R_kgDOSW-rXw","data-category":"Announcements","data-category-id":"DIC_kwDOSW-rX84DL22a","data-mapping":"pathname","data-strict":"1","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-theme":"preferred_color_scheme","data-lang":"zh-TW","data-loading":"lazy","crossorigin":"anonymous"}),
-    parentNode: document.querySelector('.giscus-container')
-  });
-});
-</script>
+  </main>
+  
+<footer class="ck-footer">
+  <div class="ck-footer-inner">
+    <p class="ck-footer-copy">© 2023–2026 PingChun · CalmKoala</p>
+    
+    <div class="ck-footer-links">
+      
+        <a href="https://www.threads.net/@ping_chun_chung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>Threads</a>
+      
+        <a href="https://github.com/PingChunChung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>GitHub</a>
+      
+        <a href="/rss/">RSS</a>
+      
+    </div>
+    
+  </div>
+</footer>
+
+
+  
+  <button type="button" class="ck-back2top" id="ck-back2top" aria-label="回到頂部" title="回到頂部">
+    <span aria-hidden="true">↑</span>
+    <span class="ck-back2top-pct ck-mono" id="ck-back2top-pct">0%</span>
+  </button>
+  
+
+  
+  <div class="ck-search-modal" id="ck-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜尋文章">
+    <div class="ck-search-backdrop" data-close-search></div>
+    <div class="ck-search-panel">
+      <div class="ck-search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ck-search-input" type="search" placeholder="搜尋標題、#標籤、分類或內文（支援多關鍵字）…" autocomplete="off">
+        <button type="button" class="ck-search-esc" data-close-search>ESC</button>
+      </div>
+      <div id="ck-search-results" class="ck-search-results">
+        <p class="ck-search-hint">輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）</p>
+      </div>
+    </div>
+  </div>
+  
+
+  
+  <div class="ck-lightbox" id="ck-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <img id="ck-lightbox-img" src="" alt="">
+  </div>
+  
+
+  <script id="ck-config" type="application/json">{"searchPath":"/search.xml","searchHint":"輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）","searchEmpty":"找不到符合的文章","codeCopy":true,"codeCopyLabel":"複製","codeCopiedLabel":"已複製 ✓","codeLanguage":true,"codeFold":true,"codeFoldHeight":500,"codeFoldLabel":"展開程式碼","headingAnchor":true,"outdatedEnable":true,"outdatedDays":365,"outdatedPrefix":"本文最後更新於 ","outdatedSuffix":"，部分工具版本或操作步驟可能已有變動。","imageZoom":true,"imageCaption":true,"readingProgress":true,"shareCopiedLabel":"已複製連結 ✓","shareMdCopiedLabel":"已複製 Markdown ✓","back2top":true,"back2topPercent":true,"mermaidEnable":true,"mermaidCdn":"https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs","mermaidThemeLight":"neutral","mermaidThemeDark":"dark","panguEnable":true,"panguCdn":"https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js","quicklinkEnable":true,"quicklinkCdn":"https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js","quicklinkDelay":true,"quicklinkTimeout":3000,"announcementKey":"","darkModeEnable":true,"darkModeDefault":"auto"}</script>
+  <script defer src="/js/calmkoala.js"></script>
+  
+  
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3427004e767c4897aaca21b358ef1dc2"}'></script>
+  
+  
+  
+  
+  
+  
 </body>
 </html>

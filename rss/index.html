@@ -1,0 +1,342 @@
+
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const enable = true;
+        const def = "auto";
+        let t = def === 'dark' ? 'dark' : 'light';
+        if (enable) {
+          const saved = localStorage.getItem('ck-theme');
+          if (saved === 'dark' || saved === 'light') t = saved;
+          else if (def === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  
+  <title>RSS 訂閱 | CalmKoala</title>
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
+  <meta name="keywords" content="backend, software, 後端, AI, AI agent, LLM, 系統設計, 自動化, Side Project">
+  
+  
+  <meta name="follow.it-verification-code" content="K1Pl2yAYjgGPDb8P5tUf">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="mask-icon" href="/images/koala-mono.svg" color="#2a645b">
+  <link rel="alternate" type="application/atom+xml" title="CalmKoala" href="/atom.xml">
+  
+  <link rel="canonical" href="https://blog.pingchun.me/rss/">
+  
+  
+    <meta name="description" content="這是 CalmKoala 的 RSS &#x2F; Atom 訂閱說明頁。把下方訂閱網址貼進 Feedly、Inoreader、NetNewsWire 或任何 RSS 閱讀器，就能在有新文章時自動收到更新，不必定期回來刷網頁。    Atom Feed 訂閱網址        https:&#x2F;&#x2F;blog.pingchun.me&#x2F;atom.xml     複製訂閱網址     直接檢視原始 Atom XML">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RSS 訂閱">
+<meta property="og:url" content="https://blog.pingchun.me/rss/">
+<meta property="og:site_name" content="CalmKoala">
+<meta property="og:description" content="這是 CalmKoala 的 RSS &#x2F; Atom 訂閱說明頁。把下方訂閱網址貼進 Feedly、Inoreader、NetNewsWire 或任何 RSS 閱讀器，就能在有新文章時自動收到更新，不必定期回來刷網頁。    Atom Feed 訂閱網址        https:&#x2F;&#x2F;blog.pingchun.me&#x2F;atom.xml     複製訂閱網址     直接檢視原始 Atom XML">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.pingchun.me/images/og-image.png">
+<meta property="article:author" content="PingChun">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="AI agent">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="Side Project">
+<meta property="article:tag" content="backend">
+<meta property="article:tag" content="software">
+<meta property="article:tag" content="後端">
+<meta property="article:tag" content="系統設計">
+<meta property="article:tag" content="自動化">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.pingchun.me/images/og-image.png">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CalmKoala","item":"https://blog.pingchun.me/"},{"@type":"ListItem","position":2,"name":"RSS 訂閱","item":"https://blog.pingchun.me/rss/index.html"}]}</script>
+  
+  <link rel="stylesheet" href="/css/calmkoala.css">
+  
+  <style>:root{--ck-font-size:16px;--ck-prose-size:1.02rem;--ck-line-height:1.85;--ck-shell-width:1120px;--ck-article-width:740px}</style>
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="ck-exturl">
+  
+
+  
+<header class="ck-header">
+  <div class="ck-header-inner">
+    <div class="ck-brand-group">
+      <a class="ck-brand" href="/">
+        
+          <img class="ck-brand-avatar" src="/images/avatar.svg" alt="CalmKoala" width="32" height="32">
+        
+        <span class="ck-brand-name">CalmKoala</span>
+      </a>
+      
+        <span class="ck-brand-sep" aria-hidden="true">/</span>
+        <span class="ck-brand-sub">One is never too old to learn</span>
+      
+    </div>
+
+    <div class="ck-header-right">
+      <nav class="ck-nav" aria-label="主導覽">
+        
+          <a class="ck-nav-link" href="/">文章</a>
+        
+          <a class="ck-nav-link" href="/series/">系列</a>
+        
+          <a class="ck-nav-link" href="/archives/">歸檔</a>
+        
+          <a class="ck-nav-link" href="/about/">關於</a>
+        
+      </nav>
+
+      <div class="ck-header-actions">
+        
+        <button type="button" class="ck-tool-btn" id="ck-search-btn" aria-label="搜尋文章" title="搜尋文章 (⌘K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        
+
+        
+        <button type="button" class="ck-tool-btn" id="ck-theme-toggle" aria-label="切換深淺色模式" title="切換深淺色模式">
+          <svg class="ck-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ck-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        
+
+        <button type="button" class="ck-tool-btn ck-menu-toggle" id="ck-menu-toggle" aria-label="開啟選單" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="ck-masthead-rule" aria-hidden="true"></div>
+
+  <nav class="ck-mobile-nav" id="ck-mobile-nav" hidden aria-label="手機導覽">
+    
+      <a class="ck-mobile-nav-link" href="/">文章</a>
+    
+      <a class="ck-mobile-nav-link" href="/series/">系列</a>
+    
+      <a class="ck-mobile-nav-link" href="/archives/">歸檔</a>
+    
+      <a class="ck-mobile-nav-link" href="/about/">關於</a>
+    
+  </nav>
+</header>
+
+  <main class="ck-main">
+    <div class="ck-page-shell">
+  <header class="ck-page-header">
+    <h1 class="ck-page-title">RSS 訂閱</h1>
+  </header>
+
+  
+    <div class="post-body ck-prose">
+      <p>這是 <strong>CalmKoala</strong> 的 RSS / Atom 訂閱說明頁。把下方訂閱網址貼進 Feedly、Inoreader、NetNewsWire 或任何 RSS 閱讀器，就能在有新文章時自動收到更新，不必定期回來刷網頁。</p>
+<div class="ck-rss-box">
+  <div class="ck-rss-label">Atom Feed 訂閱網址</div>
+  <div class="ck-rss-url-row">
+    <code>https://blog.pingchun.me/atom.xml</code>
+    <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/atom.xml"><span>複製訂閱網址</span></button>
+    <a class="ck-rss-raw" href="/atom.xml">直接檢視原始 Atom XML</a>
+  </div>
+</div>
+<h2>最近 20 篇文章</h2>
+<ul class="ck-archive-list">
+<li>
+      <a class="ck-archive-row" href="/slay-the-spire-2-ai-a10/">
+        <time class="ck-archive-date ck-mono" datetime="2026-11-28">2026-11-28</time>
+        <span class="ck-archive-title">讓 AI 打通殺戮尖塔 2，60 局贏 4 局</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/telegram-message-formatting/">
+        <time class="ck-archive-date ck-mono" datetime="2026-10-10">2026-10-10</time>
+        <span class="ck-archive-title">Telegram 訊息加了格式，怎麼就送不出去了？</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/tests-pass-but-does-it-work/">
+        <time class="ck-archive-date ck-mono" datetime="2026-10-03">2026-10-03</time>
+        <span class="ck-archive-title">測試通過，真的能用了嗎？</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/google-sheets-as-database/">
+        <time class="ck-archive-date ck-mono" datetime="2026-09-26">2026-09-26</time>
+        <span class="ck-archive-title">小工具一定要用資料庫嗎？</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/solo-project-jit-governance/">
+        <time class="ck-archive-date ck-mono" datetime="2026-09-19">2026-09-19</time>
+        <span class="ck-archive-title">一個人的開源專案，文件要寫多少？</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/release-notes-from-commits/">
+        <time class="ck-archive-date ck-mono" datetime="2026-09-12">2026-09-12</time>
+        <span class="ck-archive-title">版本說明，別再發版時才重寫</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/background-ai-agent-tasks/">
+        <time class="ck-archive-date ck-mono" datetime="2026-09-05">2026-09-05</time>
+        <span class="ck-archive-title">哪些工作該交給背景 AI agent？</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/google-play-first-release/">
+        <time class="ck-archive-date ck-mono" datetime="2026-08-29">2026-08-29</time>
+        <span class="ck-archive-title">第一次上 Google Play，最麻煩的不是寫 App</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/lilyscore-launch/">
+        <time class="ck-archive-date ck-mono" datetime="2026-08-22">2026-08-22</time>
+        <span class="ck-archive-title">LilyScore：我把 PDF 樂譜和伴奏放進同一個 App</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/when-multi-agent-works/">
+        <time class="ck-archive-date ck-mono" datetime="2026-08-15">2026-08-15</time>
+        <span class="ck-archive-title">一個 AI agent 做不好，多開幾個就會比較好嗎？</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/ai-agent-skills-more-is-better/">
+        <time class="ck-archive-date ck-mono" datetime="2026-08-08">2026-08-08</time>
+        <span class="ck-archive-title">Skill 裝得越多，AI agent 就越好用嗎？</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/markdown-ai-memory/">
+        <time class="ck-archive-date ck-mono" datetime="2026-08-01">2026-08-01</time>
+        <span class="ck-archive-title">AI agent 的記憶該放哪裡？從 Markdown、SQLite 到 LLM Wiki</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/llm-agent-isolation/">
+        <time class="ck-archive-date ck-mono" datetime="2026-07-25">2026-07-25</time>
+        <span class="ck-archive-title">多人共用 AI bot，別讓它認錯使用者</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/subscription-cli-always-on-agent/">
+        <time class="ck-archive-date ck-mono" datetime="2026-07-19">2026-07-19</time>
+        <span class="ck-archive-title">CLI 也能當 AI agent 的後端</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/long-running-service-watchdog/">
+        <time class="ck-archive-date ck-mono" datetime="2026-07-12">2026-07-12</time>
+        <span class="ck-archive-title">一個人也需要 SRE</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/ffmpeg-frames-to-data/">
+        <time class="ck-archive-date ck-mono" datetime="2026-07-05">2026-07-05</time>
+        <span class="ck-archive-title">把螢幕錄影裡的資料抓出來——ffmpeg 抽影格 + 視覺辨識</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/subprocess-cp950/">
+        <time class="ck-archive-date ck-mono" datetime="2026-06-28">2026-06-28</time>
+        <span class="ck-archive-title">subprocess 在 Windows 的 cp950 編碼坑</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/apscheduler-windows-misfire/">
+        <time class="ck-archive-date ck-mono" datetime="2026-06-21">2026-06-21</time>
+        <span class="ck-archive-title">排程每天默默不執行，又不報錯——APScheduler 在 Windows 的 misfire 坑</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/script-first/">
+        <time class="ck-archive-date ck-mono" datetime="2026-06-14">2026-06-14</time>
+        <span class="ck-archive-title">重複的事，別每次都讓 AI 重做一遍</span>
+      </a>
+    </li>
+<li>
+      <a class="ck-archive-row" href="/tessa/">
+        <time class="ck-archive-date ck-mono" datetime="2026-05-07">2026-05-07</time>
+        <span class="ck-archive-title">tessa：純 markdown 的 AI 多角色協作框架</span>
+      </a>
+    </li>
+</ul>
+    </div>
+  
+</div>
+
+  </main>
+  
+<footer class="ck-footer">
+  <div class="ck-footer-inner">
+    <p class="ck-footer-copy">© 2023–2026 PingChun · CalmKoala</p>
+    
+    <div class="ck-footer-links">
+      
+        <a href="https://www.threads.net/@ping_chun_chung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>Threads</a>
+      
+        <a href="https://github.com/PingChunChung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>GitHub</a>
+      
+        <a href="/rss/">RSS</a>
+      
+    </div>
+    
+  </div>
+</footer>
+
+
+  
+  <button type="button" class="ck-back2top" id="ck-back2top" aria-label="回到頂部" title="回到頂部">
+    <span aria-hidden="true">↑</span>
+    <span class="ck-back2top-pct ck-mono" id="ck-back2top-pct">0%</span>
+  </button>
+  
+
+  
+  <div class="ck-search-modal" id="ck-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜尋文章">
+    <div class="ck-search-backdrop" data-close-search></div>
+    <div class="ck-search-panel">
+      <div class="ck-search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ck-search-input" type="search" placeholder="搜尋標題、#標籤、分類或內文（支援多關鍵字）…" autocomplete="off">
+        <button type="button" class="ck-search-esc" data-close-search>ESC</button>
+      </div>
+      <div id="ck-search-results" class="ck-search-results">
+        <p class="ck-search-hint">輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）</p>
+      </div>
+    </div>
+  </div>
+  
+
+  
+  <div class="ck-lightbox" id="ck-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <img id="ck-lightbox-img" src="" alt="">
+  </div>
+  
+
+  <script id="ck-config" type="application/json">{"searchPath":"/search.xml","searchHint":"輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）","searchEmpty":"找不到符合的文章","codeCopy":true,"codeCopyLabel":"複製","codeCopiedLabel":"已複製 ✓","codeLanguage":true,"codeFold":true,"codeFoldHeight":500,"codeFoldLabel":"展開程式碼","headingAnchor":true,"outdatedEnable":true,"outdatedDays":365,"outdatedPrefix":"本文最後更新於 ","outdatedSuffix":"，部分工具版本或操作步驟可能已有變動。","imageZoom":true,"imageCaption":true,"readingProgress":true,"shareCopiedLabel":"已複製連結 ✓","shareMdCopiedLabel":"已複製 Markdown ✓","back2top":true,"back2topPercent":true,"mermaidEnable":true,"mermaidCdn":"https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs","mermaidThemeLight":"neutral","mermaidThemeDark":"dark","panguEnable":true,"panguCdn":"https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js","quicklinkEnable":true,"quicklinkCdn":"https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js","quicklinkDelay":true,"quicklinkTimeout":3000,"announcementKey":"","darkModeEnable":true,"darkModeDefault":"auto"}</script>
+  <script defer src="/js/calmkoala.js"></script>
+  
+  
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3427004e767c4897aaca21b358ef1dc2"}'></script>
+  
+  
+  
+  
+  
+  
+</body>
+</html>
