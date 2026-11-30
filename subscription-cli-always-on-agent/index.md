@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/subscription-cli-always-on-agent/
 - Date: 2026-07-19
 - Categories: 學習筆記 / AI
-- Tags: #AI #AI agent #自動化
+- Tags: #AI #自動化 #AI agent
 
 > 自己架 AI agent 不一定要另外付模型 API 費用，把已訂閱的 Claude Code 或 Codex CLI 當成 subprocess 後端也能跑起來。
 

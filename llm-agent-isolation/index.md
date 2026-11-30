@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/llm-agent-isolation/
 - Date: 2026-07-25
 - Categories: 學習筆記 / AI
-- Tags: #AI #AI agent #系統設計
+- Tags: #AI #系統設計 #AI agent
 
 > 多人共用 AI bot 時，認錯人可能讀出別人的私人資料。從一個兩人 bot 的實作，說明身份應該從哪裡來，以及如何檢查 AI 產生的設計。
 

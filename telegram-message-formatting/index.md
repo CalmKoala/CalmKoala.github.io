@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/telegram-message-formatting/
 - Date: 2026-10-10
 - Categories: 學習筆記 / 開發
-- Tags: #Side Project #自動化
+- Tags: #自動化 #Side Project
 
 > 從特殊字元造成的 400 錯誤，整理訊息格式轉換與純文字補送的做法。
 

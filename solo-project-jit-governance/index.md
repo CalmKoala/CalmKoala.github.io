@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/solo-project-jit-governance/
 - Date: 2026-09-19
 - Categories: 學習筆記 / 開發
-- Tags: #Side Project #工作流程 #開源
+- Tags: #工作流程 #Side Project #開源
 
 > 先讓別人用得起來，再補實際需要的協作流程。
 

@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/ai-agent-skills-more-is-better/
 - Date: 2026-08-08
 - Categories: 學習筆記 / AI
-- Tags: #AI #AI agent #工作流程
+- Tags: #AI #工作流程 #AI agent
 
 > Skill 裝得更多，不代表 AI agent 會持續變好。從整理與刪減 skill 的經驗，比較不同觀點，以及如何判斷規則該放在 skill、專案指引、獨立 agent 或程式檢查。
 
