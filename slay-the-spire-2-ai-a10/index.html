@@ -173,7 +173,7 @@
       
         <div class="ck-article-series-line">
           收錄於系列：<a href="/series/#series-b5c9fc19">讓 AI 打殺戮尖塔 2</a>
-          <span class="ck-mono">（1 / 1）</span>
+          <span class="ck-mono">（1 / 2）</span>
         </div>
       
     </header>
@@ -190,7 +190,7 @@
     
 
     <div class="post-body ck-prose">
-      <details class="series-nav series-nav-top"><summary class="series-nav-summary"><span class="series-nav-badge">系列</span><span class="series-nav-title">讓 AI 打殺戮尖塔 2</span><span class="series-nav-progress">第 1 / 1 篇</span><span class="series-nav-toggle">展開目錄</span></summary><div class="series-nav-body"><ol class="series-nav-list"><li class="is-current"><strong>讓 AI 打通殺戮尖塔 2，60 局贏 4 局</strong><span class="series-current-tag">本篇</span></li></ol><p class="series-nav-all"><a href="/series/#series-b5c9fc19">查看所有系列文章 →</a></p></div></details><p>2026 年 10 月底，我花了一個多禮拜讓 AI 打《殺戮尖塔 2》。</p>
+      <details class="series-nav series-nav-top"><summary class="series-nav-summary"><span class="series-nav-badge">系列</span><span class="series-nav-title">讓 AI 打殺戮尖塔 2</span><span class="series-nav-progress">第 1 / 2 篇</span><span class="series-nav-toggle">展開目錄</span></summary><div class="series-nav-body"><ol class="series-nav-list"><li class="is-current"><strong>讓 AI 打通殺戮尖塔 2，60 局贏 4 局</strong><span class="series-current-tag">本篇</span></li><li><a href="/sts2-ai-ranking-model/">排序模型會挑，但不會算</a></li></ol><p class="series-nav-all"><a href="/series/#series-b5c9fc19">查看所有系列文章 →</a></p></div></details><p>2026 年 10 月底，我花了一個多禮拜讓 AI 打《殺戮尖塔 2》。</p>
 <p>一開始的目的很單純：想測試 TypeSafe AI 的排序模型 Jev 在這種複雜決策遊戲裡到底可不可行。原本的分工設想很漂亮——選路、選牌交給 Jev，它只負責從幾個選項裡挑一個；戰鬥交給我自己寫的規劃器，把接下來幾回合的出牌模擬一遍再決定；LLM 只在每批對局打完之後看紀錄、幫忙找問題。這樣速度快，可以開好幾條線大量跑，原本想看看靠這套組合能不能直接打通進階 10。</p>
 <p>結果 Jev 配規劃器這套打了 72 局，一局都沒贏。打通的是讓 Codex（OpenAI 的 AI agent）自己出每一張牌，60 局贏了 4 局。後來我把決策一塊一塊拆開交給 LLM 對照，在這批實驗裡，把全部戰鬥交出去的進步最大，但也還沒通關；只換選牌或只換 Boss 戰，都只多一到三層。</p>
 <span id="more"></span>
@@ -278,7 +278,7 @@
 <h2 id="後續文章"><a href="#後續文章" class="headerlink" title="後續文章"></a>後續文章</h2><p>這篇只講結果，細節會拆成幾篇慢慢寫，依序是排序模型適合哪些決定、實驗數字被我自己污染過幾次、說明檔怎麼一版一版改，最後是規劃器在 Boss 戰哪裡出問題。兩個 mod 各自怎麼做，會另外寫成獨立的文章。</p>
 <hr>
 <p>原本是想測看看 Jev 加上規劃器能不能直接打通，結果最後還是得讓 Codex 親自下場出牌，連週額度都一起燒到見底，這場可行性測試算是測出清楚的邊界了(?</p>
-<section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/tessa/"><span class="related-post-title">tessa：純 markdown 的 AI 多角色協作框架</span><span class="related-post-meta">AI · 2026-05-07</span></a></li><li><a class="related-post-card" href="/background-ai-agent-tasks/"><span class="related-post-title">哪些工作該交給背景 AI agent？</span><span class="related-post-meta">AI · 2026-09-05</span></a></li><li><a class="related-post-card" href="/when-multi-agent-works/"><span class="related-post-title">一個 AI agent 做不好，多開幾個就會比較好嗎？</span><span class="related-post-meta">AI · 2026-08-15</span></a></li></ul></section>
+<nav class="series-nav series-nav-footer" aria-label="系列文章導覽"><div class="series-nav-footer-head"><a href="/series/#series-b5c9fc19">讓 AI 打殺戮尖塔 2</a><span>第 1 / 2 篇</span></div><div class="series-nav-cards"><div class="series-nav-card is-empty" aria-hidden="true"></div><a class="series-nav-card series-nav-next" href="/sts2-ai-ranking-model/"><span class="series-nav-dir">下一篇 →</span><span class="series-nav-card-title">排序模型會挑，但不會算</span></a></div></nav><section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/tessa/"><span class="related-post-title">tessa：純 markdown 的 AI 多角色協作框架</span><span class="related-post-meta">AI · 2026-05-07</span></a></li><li><a class="related-post-card" href="/background-ai-agent-tasks/"><span class="related-post-title">哪些工作該交給背景 AI agent？</span><span class="related-post-meta">AI · 2026-09-05</span></a></li><li><a class="related-post-card" href="/when-multi-agent-works/"><span class="related-post-title">一個 AI agent 做不好，多開幾個就會比較好嗎？</span><span class="related-post-meta">AI · 2026-08-15</span></a></li></ul></section>
     </div>
 
     <footer class="post-footer ck-article-footer">
@@ -337,6 +337,8 @@
       
       <nav class="post-nav" aria-label="前後篇文章">
         <div class="post-nav-item">
+          
+            <a href="/sts2-ai-ranking-model/" rel="prev">← 排序模型會挑，但不會算</a>
           
         </div>
         <div class="post-nav-item post-nav-next">

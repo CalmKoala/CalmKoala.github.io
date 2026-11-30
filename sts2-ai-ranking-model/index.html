@@ -1,0 +1,418 @@
+
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const enable = true;
+        const def = "auto";
+        let t = def === 'dark' ? 'dark' : 'light';
+        if (enable) {
+          const saved = localStorage.getItem('ck-theme');
+          if (saved === 'dark' || saved === 'light') t = saved;
+          else if (def === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  
+  <title>排序模型會挑，但不會算 | CalmKoala</title>
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
+  <meta name="keywords" content="AI, Side Project, LLM">
+  
+  
+  <meta name="follow.it-verification-code" content="K1Pl2yAYjgGPDb8P5tUf">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="mask-icon" href="/images/koala-mono.svg" color="#2a645b">
+  <link rel="alternate" type="application/atom+xml" title="CalmKoala" href="/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="/sts2-ai-ranking-model/index.md">
+  
+  <link rel="canonical" href="https://blog.pingchun.me/sts2-ai-ranking-model/">
+  
+  
+    <meta name="description" content="實測 TypeSafe AI 的排序模型 Jev 在《殺戮尖塔 2》A10 的可行性：它適合選項少、看眼前就能判斷的決定，打戰鬥平均只到 8.8 層，營火的選擇則最接近原局。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="排序模型會挑，但不會算">
+<meta property="og:url" content="https://blog.pingchun.me/sts2-ai-ranking-model/">
+<meta property="og:site_name" content="CalmKoala">
+<meta property="og:description" content="實測 TypeSafe AI 的排序模型 Jev 在《殺戮尖塔 2》A10 的可行性：它適合選項少、看眼前就能判斷的決定，打戰鬥平均只到 8.8 層，營火的選擇則最接近原局。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.pingchun.me/og/sts2-ai-ranking-model.png">
+<meta property="article:published_time" content="2026-11-30T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-30T00:00:00.000Z">
+<meta property="article:author" content="PingChun">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="Side Project">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.pingchun.me/og/sts2-ai-ranking-model.png">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"排序模型會挑，但不會算","url":"https://blog.pingchun.me/sts2-ai-ranking-model/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/sts2-ai-ranking-model/"},"description":"實測 TypeSafe AI 的排序模型 Jev 在《殺戮尖塔 2》A10 的可行性：它適合選項少、看眼前就能判斷的決定，打戰鬥平均只到 8.8 層，營火的選擇則最接近原局。","datePublished":"2026-11-30T00:00:00.000Z","dateModified":"2026-11-30T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/sts2-ai-ranking-model.png","keywords":["AI","Side Project","LLM"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CalmKoala","item":"https://blog.pingchun.me/"},{"@type":"ListItem","position":2,"name":"學習筆記","item":"https://blog.pingchun.me/categories/study-notes/"},{"@type":"ListItem","position":3,"name":"排序模型會挑，但不會算","item":"https://blog.pingchun.me/sts2-ai-ranking-model/"}]}</script>
+  
+  <link rel="stylesheet" href="/css/calmkoala.css">
+  
+  <style>:root{--ck-font-size:16px;--ck-prose-size:1.02rem;--ck-line-height:1.85;--ck-shell-width:1120px;--ck-article-width:740px}</style>
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="ck-exturl">
+  
+
+  
+<header class="ck-header">
+  <div class="ck-header-inner">
+    <div class="ck-brand-group">
+      <a class="ck-brand" href="/">
+        
+          <img class="ck-brand-avatar" src="/images/avatar.svg" alt="CalmKoala" width="32" height="32">
+        
+        <span class="ck-brand-name">CalmKoala</span>
+      </a>
+      
+        <span class="ck-brand-sep" aria-hidden="true">/</span>
+        <span class="ck-brand-sub">One is never too old to learn</span>
+      
+    </div>
+
+    <div class="ck-header-right">
+      <nav class="ck-nav" aria-label="主導覽">
+        
+          <a class="ck-nav-link" href="/">文章</a>
+        
+          <a class="ck-nav-link" href="/series/">系列</a>
+        
+          <a class="ck-nav-link" href="/archives/">歸檔</a>
+        
+          <a class="ck-nav-link" href="/about/">關於</a>
+        
+      </nav>
+
+      <div class="ck-header-actions">
+        
+        <button type="button" class="ck-tool-btn" id="ck-search-btn" aria-label="搜尋文章" title="搜尋文章 (⌘K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        
+
+        
+        <button type="button" class="ck-tool-btn" id="ck-theme-toggle" aria-label="切換深淺色模式" title="切換深淺色模式">
+          <svg class="ck-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ck-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        
+
+        <button type="button" class="ck-tool-btn ck-menu-toggle" id="ck-menu-toggle" aria-label="開啟選單" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="ck-masthead-rule" aria-hidden="true"></div>
+
+  <nav class="ck-mobile-nav" id="ck-mobile-nav" hidden aria-label="手機導覽">
+    
+      <a class="ck-mobile-nav-link" href="/">文章</a>
+    
+      <a class="ck-mobile-nav-link" href="/series/">系列</a>
+    
+      <a class="ck-mobile-nav-link" href="/archives/">歸檔</a>
+    
+      <a class="ck-mobile-nav-link" href="/about/">關於</a>
+    
+  </nav>
+</header>
+
+  <main class="ck-main">
+    
+
+<div class="ck-reading-progress" id="ck-reading-progress" aria-hidden="true"></div>
+
+
+<div class="ck-article-shell has-toc">
+  <article class="ck-article post-block">
+    
+    <div class="ck-breadcrumb">
+      <a href="/">← 文章列表</a>
+      
+        <span class="ck-dot">/</span>
+        
+          
+          <a href="/categories/study-notes/">學習筆記</a>
+        
+          <span class="ck-dot">›</span>
+          <a href="/categories/study-notes/AI/">AI</a>
+        
+      
+      
+    </div>
+    
+
+    <header class="ck-article-header">
+      <div class="ck-article-meta">
+        <time class="ck-mono" datetime="2026-11-30">2026-11-30</time>
+        
+        
+          <span class="ck-dot">·</span>
+          <span>3.6k 字</span>
+        
+        
+      </div>
+      <h1 class="ck-article-title">排序模型會挑，但不會算</h1>
+      
+      
+        <div class="ck-article-series-line">
+          收錄於系列：<a href="/series/#series-b5c9fc19">讓 AI 打殺戮尖塔 2</a>
+          <span class="ck-mono">（2 / 2）</span>
+        </div>
+      
+    </header>
+
+    
+    <div class="ck-outdated-notice" id="ck-outdated-notice" data-outdated-date="2026-11-30" hidden></div>
+    
+
+    
+    <details class="ck-toc-mobile">
+      <summary>本頁目錄</summary>
+      <div class="ck-toc-mobile-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%92%E5%BA%8F%E6%A8%A1%E5%9E%8B%E4%B8%80%E6%AC%A1%E5%8F%AA%E5%9B%9E%E7%AD%94%E4%B8%80%E9%A1%8C"><span class="toc-text">排序模型一次只回答一題</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%93%E5%AE%83%E6%89%93%E6%88%B0%E9%AC%A5%EF%BC%8C%E5%B9%B3%E5%9D%87-8-8-%E5%B1%A4"><span class="toc-text">讓它打戰鬥，平均 8.8 層</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9D%9E%E6%88%B0%E9%AC%A5%E6%B1%BA%E5%AE%9A%E7%9A%84%E9%A1%8C%E5%BA%AB%E4%B8%80%E8%87%B4%E7%8E%87"><span class="toc-text">非戰鬥決定的題庫一致率</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Codex-%E9%87%8D%E7%AD%94%E9%81%B8%E7%89%8C%EF%BC%8C%E4%B8%83%E6%88%90%E8%88%87%E5%8E%9F%E5%B1%80%E7%9B%B8%E5%90%8C"><span class="toc-text">Codex 重答選牌，七成與原局相同</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A6%8F%E5%89%87%E5%92%8C%E8%AA%AA%E6%98%8E%E6%AA%94%EF%BC%8C%E5%B0%9A%E6%9C%AA%E7%9C%8B%E5%87%BA%E6%94%B9%E5%96%84"><span class="toc-text">規則和說明檔，尚未看出改善</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%AA%E6%8A%8A%E9%81%B8%E7%89%8C%E4%BA%A4%E7%B5%A6-Codex"><span class="toc-text">只把選牌交給 Codex</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%99%E6%89%B9%E5%AF%A6%E9%A9%97%E8%A3%A1%E7%9A%84%E5%88%86%E5%B7%A5"><span class="toc-text">這批實驗裡的分工</span></a></li></ol></div>
+    </details>
+    
+
+    <div class="post-body ck-prose">
+      <details class="series-nav series-nav-top"><summary class="series-nav-summary"><span class="series-nav-badge">系列</span><span class="series-nav-title">讓 AI 打殺戮尖塔 2</span><span class="series-nav-progress">第 2 / 2 篇</span><span class="series-nav-toggle">展開目錄</span></summary><div class="series-nav-body"><ol class="series-nav-list"><li><a href="/slay-the-spire-2-ai-a10/">讓 AI 打通殺戮尖塔 2，60 局贏 4 局</a></li><li class="is-current"><strong>排序模型會挑，但不會算</strong><span class="series-current-tag">本篇</span></li></ol><p class="series-nav-all"><a href="/series/#series-b5c9fc19">查看所有系列文章 →</a></p></div></details><p>看到 TypeSafe AI 的排序模型 Jev 時，我很好奇它拿來做遊戲決策到底可不可行。它不像通用 LLM 會長篇推理，而是給狀態和幾個選項、直接回傳每個選項的機率，速度快、介面也單純。問題是這種「單題打分」的模型在複雜流程裡能扛到哪一步，通常要先實測一輪才知道。</p>
+<p>我在 2026 年 10 月底拿《殺戮尖塔 2》做了一輪測試。<a href="/slay-the-spire-2-ai-a10/">第一篇</a>講過結果，Jev 加上自己寫的規劃器（會模擬後續出牌的程式）打進階 10（Ascension 10，下稱 A10），72 局一局都沒贏。這篇回頭單獨看 Jev 本身，它在這個遊戲裡適合做哪些決定、哪些不行。</p>
+<span id="more"></span>
+
+<h2 id="排序模型一次只回答一題"><a href="#排序模型一次只回答一題" class="headerlink" title="排序模型一次只回答一題"></a>排序模型一次只回答一題</h2><p>我用的排序模型是 TypeSafe AI 的 Jev，實驗期間固定用 <code>jev-1.14.0</code> 這一版。用法很單純，給它目前的遊戲狀態、一段說明檔（也就是 prompt），再加上這一題的幾個選項，它回每個選項的機率，例如「拿第二張牌 38%、跳過 45%」。它不寫理由，也沒有記憶，每次呼叫都是獨立的一題，要它知道前面發生過什麼，只能把資訊塞進下一題的狀態裡。</p>
+<p>它按用量計費，單價比我用的 LLM 低很多，確切價格以<a target="_blank" rel="noopener" href="https://docs.typesafe.ai/models">官方模型頁</a>為準。</p>
+<p>在這個專案裡，它負責非戰鬥的決定，包括走哪條路、拿哪張牌、商店買什麼、營火休息還是升級。戰鬥交給規劃器，它會把接下來幾回合的出牌模擬過再挑。我另外在排序模型外面包了一層規則，像是 Boss 前血太少就強制休息，所以最後按下去的不一定是模型本人選的。</p>
+<h2 id="讓它打戰鬥，平均-8-8-層"><a href="#讓它打戰鬥，平均-8-8-層" class="headerlink" title="讓它打戰鬥，平均 8.8 層"></a>讓它打戰鬥，平均 8.8 層</h2><p>最慘的是戰鬥。有一陣子我懷疑規劃器不夠聰明，乾脆讓排序模型連戰鬥也一起打，每一步出哪張牌、打哪隻怪、要不要喝藥水、什麼時候結束回合，都問它一次。它拿到的戰鬥資訊跟規劃器一樣，手牌、能量、敵人這回合要做什麼都有，說明檔裡也寫明了「先算這回合能不能把怪打死，打不死就算敵人會打多少、還要擋多少」。</p>
+<p>結果同一批 24 個種子（種子固定這局的隨機起點，之後的發展仍會隨選擇改變），排序模型自己打平均只走到第 8.8 層，24 局有 15 局走不到第 9 層，沒有一局打過第一幕 Boss。非戰鬥設定完全不變、戰鬥換回規劃器，平均是 14.3 層。</p>
+<p>戰鬥要是一串步驟加上算術，先出哪張、能量夠不夠、這回合打完下回合會怎樣，都要一起算。排序模型每次只看到「下一步」這一題，也沒地方把算式寫出來，說明檔叫它算，它能回的還是一組機率。當然這是從結果反推，介面不印理由不代表內部完全沒在算，我也沒另做實驗把原因拆開。</p>
+<h2 id="非戰鬥決定的題庫一致率"><a href="#非戰鬥決定的題庫一致率" class="headerlink" title="非戰鬥決定的題庫一致率"></a>非戰鬥決定的題庫一致率</h2><p>戰鬥不行，非戰鬥的部分我改用題庫來量。我從 11 局 AI 自己打過的對局（10 局 Codex、1 局 Claude，8 局 A10、3 局 A0，其中 3 局通關）重建了 1,696 個非戰鬥畫面做成題庫，每題用原局的選擇當答案，再讓排序模型回答一次。很多畫面是領獎、確認這種不用想的操作，或是被規則先接走，真的問到模型的有 696 題。下表只看模型本身的首選，不含外層規則。</p>
+<table>
+<thead>
+<tr>
+<th>決定類型</th>
+<th align="right">問到模型的題數</th>
+<th align="right">跟原局一樣</th>
+<th align="right">亂猜的期望值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>地圖（只有一條路的不算）</td>
+<td align="right">122</td>
+<td align="right">68%</td>
+<td align="right">45%</td>
+</tr>
+<tr>
+<td>營火</td>
+<td align="right">33</td>
+<td align="right">88%</td>
+<td align="right">50%</td>
+</tr>
+<tr>
+<td>選牌</td>
+<td align="right">170</td>
+<td align="right">44%</td>
+<td align="right">25%</td>
+</tr>
+<tr>
+<td>商店</td>
+<td align="right">39</td>
+<td align="right">31%</td>
+<td align="right">20%</td>
+</tr>
+</tbody></table>
+<p>地圖原本有 363 題，整體一致率 89%，看起來很漂亮，但其中 241 題只有一條路可走，答對是送分。拿掉之後，真正要選的 122 題剩 68%。營火最接近原局，看血量決定休息還是升級，88% 對亂猜的 50%；不過營火大多被規則先決定了，真的問到它的只有 33 題，樣本很小。</p>
+<p>選牌和商店差最多。舉第一場 A10 勝局（種子 6019）的兩題。第 12 層的選牌畫面，Codex 拿了灵动步法（卡名照遊戲的官方簡中譯名寫；獲得 2 點敏捷，讓格擋牌通常多擋 2 點），理由是牌組正缺會成長的防禦；排序模型給蛇咬 52%，灵动步法 33%。第 39 層又出現灵动步法，Codex 拿了第二張，排序模型給跳過 49%，灵动步法只有 5%。這種選擇要先看出整副牌缺什麼，再判斷哪張補得上，光看單張牌強不強答不出來。</p>
+<p>原局這兩次都是 Codex 自己選的。拿來做題庫評估時，外層那條「能力牌（整場戰鬥持續生效的牌）優先」的規則把模型的首選改回了灵动步法，所以題庫的「完整策略」這兩題反而跟原局一樣。同一題重問一次，模型給的機率也會飄個幾個百分點。</p>
+<div class="note info no-icon"><p>一致率量的是「跟原局的選擇一不一樣」，原局的選擇不一定最好，敗局裡的更不一定。這張表適合拿來看哪一類決定落差大，不適合當成排序模型的分數。</p>
+</div>
+
+<h2 id="Codex-重答選牌，七成與原局相同"><a href="#Codex-重答選牌，七成與原局相同" class="headerlink" title="Codex 重答選牌，七成與原局相同"></a>Codex 重答選牌，七成與原局相同</h2><p>選牌只有 44%，我想知道換成 Codex 重答會差多少，就從題庫挑了 60 題選牌（36 題 A10、24 題 A0），把原局的選擇藏起來，讓 Codex 用中等推理強度重新盲答一次。這 60 題的原局答案，54 題是 Codex 自己選的，6 題來自 Claude 打的那局。</p>
+<p>Codex 重答有 43 題跟原局一樣，也就是 72%；只看原本由 Codex 選的 54 題，是 39 題，比例差不多。不一樣的 17 題裡，有 10 題是在「跳過還是拿」之間換了邊。重答跟原局不同，可能是盲答拿不到局中的筆記，也可能是推理強度不同，不一定代表哪一次選錯。同樣 60 題，排序模型加上外層規則，兩版說明檔分別有 26 題和 27 題跟原局一樣，比 Codex 重答少了 16、17 題。</p>
+<h2 id="規則和說明檔，尚未看出改善"><a href="#規則和說明檔，尚未看出改善" class="headerlink" title="規則和說明檔，尚未看出改善"></a>規則和說明檔，尚未看出改善</h2><p>知道選牌和商店比較弱，我前後試了好幾種補法，都是在排序模型外面動手。</p>
+<p>第一種是加規則，例如商店看到關鍵牌直接買、精英前血不夠就繞路。這版拿同一批 48 個種子做配對比較（每個種子新舊設定各打一局，看層數差多少），平均少了 1.52 層，但差距小到跟重跑的雜訊分不開（95% 信賴區間大約 -3.9～+0.9，跨過 0）。</p>
+<p>第二種是改說明檔。題庫看得出它太常跳過有用的牌，我就把說明檔裡叫它少拿牌的那段改寫。題庫的選牌（含外層規則）從 170 題中 72 題跟原局一樣，升到 79 題，實際打 48 局配對，卻少了 1.46 層（區間大約 -3.6～+0.6）。兩次都沒辦法確認有改善。</p>
+<p>我也把完全相同的設定再跑一次 48 局，平均從 16.81 層變成 16.00 層，光是重跑就差了將近一層，一兩層的差距得謹慎看。重跑為什麼會分岔、分岔在哪裡，下一篇會細講。</p>
+<p>外面那層規則本身也不太可靠。拿題庫回放，選牌畫面被規則改掉的有 14 次，其中 7 次從跟原局一樣變成不一樣，反方向的只有 4 次。後來我把 26 條規則都做成可以單獨開關，先確認離線回放 1,672 題跟原本完全一致，再把題庫分成調整用的開發組、和最後才驗收的保留組，逐條試著關掉。結果最好的組合在開發組 709 題裡只多 4 題跟原局一樣，保留組一題都沒多，連整局測試都不值得跑。</p>
+<div class="note warning no-icon"><p>題庫分數和實際打出來的層數是兩回事。改說明檔那次，題庫多了 7 題跟原局一樣，整局反而少了一層多。題庫只量單題像不像原局，一局裡幾十個決定疊起來會怎樣，它量不到。</p>
+</div>
+
+<h2 id="只把選牌交給-Codex"><a href="#只把選牌交給-Codex" class="headerlink" title="只把選牌交給 Codex"></a>只把選牌交給 Codex</h2><p>規則和說明檔都推不動，我換了個方向，只把選牌交給 Codex，其他照舊。<a href="/slay-the-spire-2-ai-a10/">第一篇</a>的對照表裡，這組 12 局平均 17.3 層，跟只用排序模型的四批（15.3～17.2 層）差不多，Codex 每局只要回答 4～14 次。</p>
+<p>最明顯的例外是種子 6048。只用排序模型的設定在這個種子前後跑過 8 次，中間換過規劃器版本，也有一次多加了藥水規則，8 次全都死在第 17 層的第一幕 Boss。選牌交給 Codex 之後，規劃器打過了 Boss，一路走到第 30 層。</p>
+<p>不過另外兩版排序模型設定在 6048 也各過了一次，單一種子只能當例子看。能講的是一個方向，選牌這種要看整副牌的決定交出去，花的呼叫次數很少，有機會換到一副規劃器打得動的牌。真正拉開差距的還是戰鬥，全部戰鬥交給 Codex 那組平均 32.2 層（一樣 0 勝），代價是每局要回答五百多次。</p>
+<h2 id="這批實驗裡的分工"><a href="#這批實驗裡的分工" class="headerlink" title="這批實驗裡的分工"></a>這批實驗裡的分工</h2><p>整理下來，營火和地圖這兩類的一致率比較高——選項少，判斷依據也大多擺在眼前（例如血量）。落差大的則分成兩種：第一種要看整副牌的全局才能判斷（選牌和商店），同一張牌在這副牌裡是關鍵，換一副就是累贅，Codex 會先寫出「這副牌缺會成長的防禦」再去找牌，排序模型只給機率；第二種要往後算好幾步（戰鬥），順序和能量都得一起算，一次只答一步表現最差。</p>
+<p>當然一致率不等於決策品質，選項數多寡的影響和背後原因我也還沒另做實驗拆開。照這批觀察，下面是我之後想試的分工（還沒實際驗證過）。圖是照這個遊戲畫的，換到別的專案，「看整副牌缺什麼」可以讀成需要全局脈絡的決定，「往後算好幾步」就是要推演後果的決定：</p>
+<pre class="mermaid-block"><code class="mermaid">graph TD
+    Q[一個要做的決定] --&gt; A{看眼前的狀態&lt;br&#x2F;&gt;就判斷得出來？}
+    A --&gt;|是，選項也不多| R[排序模型]
+    A --&gt;|要看整副牌缺什麼| L[Codex]
+    A --&gt;|要往後算好幾步| P[Codex，或能模擬的規劃器]</code></pre>
+
+<p>呼叫次數也剛好反映問題的重心。在這批 12 局裡，選牌每局平均不到十次；全部戰鬥每局要五百多次，真正拉開差距的正是這幾百次需要往後推演的決策。規劃器為什麼打不好那幾百次，留到系列最後一篇講。</p>
+<hr>
+<p>繞了一大圈，Jev 在這批題目裡跟原局最合拍的，是在營火前面決定要不要睡覺。排序模型確實有它合適的位置，只是可行範圍比我一開始預想的小很多。</p>
+<nav class="series-nav series-nav-footer" aria-label="系列文章導覽"><div class="series-nav-footer-head"><a href="/series/#series-b5c9fc19">讓 AI 打殺戮尖塔 2</a><span>第 2 / 2 篇</span></div><div class="series-nav-cards"><a class="series-nav-card series-nav-prev" href="/slay-the-spire-2-ai-a10/"><span class="series-nav-dir">← 上一篇</span><span class="series-nav-card-title">讓 AI 打通殺戮尖塔 2，60 局贏 4 局</span></a><div class="series-nav-card is-empty" aria-hidden="true"></div></div></nav><section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/tessa/"><span class="related-post-title">tessa：純 markdown 的 AI 多角色協作框架</span><span class="related-post-meta">AI · 2026-05-07</span></a></li><li><a class="related-post-card" href="/background-ai-agent-tasks/"><span class="related-post-title">哪些工作該交給背景 AI agent？</span><span class="related-post-meta">AI · 2026-09-05</span></a></li><li><a class="related-post-card" href="/when-multi-agent-works/"><span class="related-post-title">一個 AI agent 做不好，多開幾個就會比較好嗎？</span><span class="related-post-meta">AI · 2026-08-15</span></a></li></ul></section>
+    </div>
+
+    <footer class="post-footer ck-article-footer">
+      
+      <div class="post-tags">
+        
+          <a href="/tags/AI/">#AI</a>
+        
+          <a href="/tags/Side-Project/">#Side Project</a>
+        
+          <a href="/tags/LLM/">#LLM</a>
+        
+      </div>
+      
+
+      
+
+      
+      <div class="post-share-bar" aria-label="分享文章">
+        
+        <a class="post-share-btn" href="https://www.threads.net/intent/post?text=%E6%8E%92%E5%BA%8F%E6%A8%A1%E5%9E%8B%E6%9C%83%E6%8C%91%EF%BC%8C%E4%BD%86%E4%B8%8D%E6%9C%83%E7%AE%97%20https%3A%2F%2Fblog.pingchun.me%2Fsts2-ai-ranking-model%2F" target="_blank" rel="noopener noreferrer">
+          <span>分享到 Threads</span>
+        </a>
+        
+        
+        <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/sts2-ai-ranking-model/">
+          <span>複製文章連結</span>
+        </button>
+        
+        
+        <button type="button" class="post-share-btn post-copy-md" data-md-url="/sts2-ai-ranking-model/index.md">
+          <span>複製 Markdown</span>
+        </button>
+        
+      </div>
+      
+
+      
+      
+<section class="ck-subscribe ck-subscribe-post" aria-label="訂閱新文章">
+  <h2 class="ck-subscribe-title">訂閱新文章</h2>
+  
+    <p class="ck-subscribe-desc">有新文章時寄信通知，不發廢信。</p>
+  
+  
+    <form class="ck-subscribe-form" action="https://api.follow.it/subscription-form/QnRQcXJsMFpkVHJtdWd5Y0Zrc0U3aXAvUFR1QTJuMnU2UGZiNUFJbGdpTW5GQUZFbGs1RWNtSmduc3RRd1Z1YitSdUc4Vzl4dlRLSVBsdVVKZXBkck5nTld0WFFjcXNJKy9CQVpYSSt4VVVseUpudDZ3Z2c2bHRlV0F5bWJFK2x8ck1MaysyUERCS1ZNY0JDODNwaDZSVTJJMXVyMC9CUHNDSjV0YWZpM2lpRT0=/8" method="post" target="_blank" rel="noopener noreferrer">
+      <input type="email" name="email" required spellcheck="false" placeholder="your@email.com" aria-label="Email">
+      <button type="submit">訂閱</button>
+    </form>
+  
+</section>
+
+
+      
+
+      
+      <nav class="post-nav" aria-label="前後篇文章">
+        <div class="post-nav-item">
+          
+        </div>
+        <div class="post-nav-item post-nav-next">
+          
+            <a href="/slay-the-spire-2-ai-a10/" rel="next">讓 AI 打通殺戮尖塔 2，60 局贏 4 局 →</a>
+          
+        </div>
+      </nav>
+      
+
+      
+      <section class="ck-comments" aria-label="留言區">
+        <div class="comments giscus-container" data-giscus="{&#34;data-repo&#34;:&#34;CalmKoala/blog-comments&#34;,&#34;data-repo-id&#34;:&#34;R_kgDOSW-rXw&#34;,&#34;data-category&#34;:&#34;Announcements&#34;,&#34;data-category-id&#34;:&#34;DIC_kwDOSW-rX84DL22a&#34;,&#34;data-mapping&#34;:&#34;pathname&#34;,&#34;data-strict&#34;:&#34;1&#34;,&#34;data-reactions-enabled&#34;:&#34;1&#34;,&#34;data-emit-metadata&#34;:&#34;0&#34;,&#34;data-input-position&#34;:&#34;top&#34;,&#34;data-theme&#34;:&#34;preferred_color_scheme&#34;,&#34;data-lang&#34;:&#34;zh-TW&#34;,&#34;data-loading&#34;:&#34;lazy&#34;,&#34;crossorigin&#34;:&#34;anonymous&#34;}"></div>
+      </section>
+      
+    </footer>
+  </article>
+
+  
+  <aside class="ck-toc-aside" aria-label="本頁目錄">
+    <div class="ck-toc-sticky">
+      <div class="ck-toc-heading">本頁目錄</div>
+      <div class="ck-toc-nav" id="ck-toc-nav">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%92%E5%BA%8F%E6%A8%A1%E5%9E%8B%E4%B8%80%E6%AC%A1%E5%8F%AA%E5%9B%9E%E7%AD%94%E4%B8%80%E9%A1%8C"><span class="toc-text">排序模型一次只回答一題</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%93%E5%AE%83%E6%89%93%E6%88%B0%E9%AC%A5%EF%BC%8C%E5%B9%B3%E5%9D%87-8-8-%E5%B1%A4"><span class="toc-text">讓它打戰鬥，平均 8.8 層</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9D%9E%E6%88%B0%E9%AC%A5%E6%B1%BA%E5%AE%9A%E7%9A%84%E9%A1%8C%E5%BA%AB%E4%B8%80%E8%87%B4%E7%8E%87"><span class="toc-text">非戰鬥決定的題庫一致率</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Codex-%E9%87%8D%E7%AD%94%E9%81%B8%E7%89%8C%EF%BC%8C%E4%B8%83%E6%88%90%E8%88%87%E5%8E%9F%E5%B1%80%E7%9B%B8%E5%90%8C"><span class="toc-text">Codex 重答選牌，七成與原局相同</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A6%8F%E5%89%87%E5%92%8C%E8%AA%AA%E6%98%8E%E6%AA%94%EF%BC%8C%E5%B0%9A%E6%9C%AA%E7%9C%8B%E5%87%BA%E6%94%B9%E5%96%84"><span class="toc-text">規則和說明檔，尚未看出改善</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%AA%E6%8A%8A%E9%81%B8%E7%89%8C%E4%BA%A4%E7%B5%A6-Codex"><span class="toc-text">只把選牌交給 Codex</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%99%E6%89%B9%E5%AF%A6%E9%A9%97%E8%A3%A1%E7%9A%84%E5%88%86%E5%B7%A5"><span class="toc-text">這批實驗裡的分工</span></a></li></ol>
+      </div>
+    </div>
+  </aside>
+  
+</div>
+
+  </main>
+  
+<footer class="ck-footer">
+  <div class="ck-footer-inner">
+    <p class="ck-footer-copy">© 2023–2026 PingChun · CalmKoala</p>
+    
+    <div class="ck-footer-links">
+      
+        <a href="https://www.threads.net/@ping_chun_chung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>Threads</a>
+      
+        <a href="https://github.com/PingChunChung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>GitHub</a>
+      
+        <a href="/rss/">RSS</a>
+      
+    </div>
+    
+  </div>
+</footer>
+
+
+  
+  <button type="button" class="ck-back2top" id="ck-back2top" aria-label="回到頂部" title="回到頂部">
+    <span aria-hidden="true">↑</span>
+    <span class="ck-back2top-pct ck-mono" id="ck-back2top-pct">0%</span>
+  </button>
+  
+
+  
+  <div class="ck-search-modal" id="ck-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜尋文章">
+    <div class="ck-search-backdrop" data-close-search></div>
+    <div class="ck-search-panel">
+      <div class="ck-search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ck-search-input" type="search" placeholder="搜尋標題、#標籤、分類或內文（支援多關鍵字）…" autocomplete="off">
+        <button type="button" class="ck-search-esc" data-close-search>ESC</button>
+      </div>
+      <div id="ck-search-results" class="ck-search-results">
+        <p class="ck-search-hint">輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）</p>
+      </div>
+    </div>
+  </div>
+  
+
+  
+  <div class="ck-lightbox" id="ck-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <img id="ck-lightbox-img" src="" alt="">
+  </div>
+  
+
+  <script id="ck-config" type="application/json">{"searchPath":"/search.xml","searchHint":"輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）","searchEmpty":"找不到符合的文章","codeCopy":true,"codeCopyLabel":"複製","codeCopiedLabel":"已複製 ✓","codeLanguage":true,"codeFold":true,"codeFoldHeight":500,"codeFoldLabel":"展開程式碼","headingAnchor":true,"outdatedEnable":true,"outdatedDays":365,"outdatedPrefix":"本文最後更新於 ","outdatedSuffix":"，部分工具版本或操作步驟可能已有變動。","imageZoom":true,"imageCaption":true,"readingProgress":true,"shareCopiedLabel":"已複製連結 ✓","shareMdCopiedLabel":"已複製 Markdown ✓","back2top":true,"back2topPercent":true,"mermaidEnable":true,"mermaidCdn":"https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs","mermaidThemeLight":"neutral","mermaidThemeDark":"dark","panguEnable":true,"panguCdn":"https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js","quicklinkEnable":true,"quicklinkCdn":"https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js","quicklinkDelay":true,"quicklinkTimeout":3000,"announcementKey":"","darkModeEnable":true,"darkModeDefault":"auto"}</script>
+  <script defer src="/js/calmkoala.js"></script>
+  
+  
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3427004e767c4897aaca21b358ef1dc2"}'></script>
+  
+  
+  
+  
+  
+  
+</body>
+</html>
