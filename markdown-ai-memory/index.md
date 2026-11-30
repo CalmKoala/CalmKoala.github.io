@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/markdown-ai-memory/
 - Date: 2026-08-01
 - Categories: 學習筆記 / AI
-- Tags: #AI #系統設計 #AI agent #資料庫
+- Tags: #AI #AI agent #系統設計 #資料庫
 
 > AI agent 的記憶可以同時使用 Markdown、SQLite 與 LLM Wiki。從 Hermes、LLM Wiki 與個人三層協定，比較精選記憶、歷史搜尋、知識整理與工作接續的分工。
 

@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/when-multi-agent-works/
 - Date: 2026-08-15
 - Categories: 學習筆記 / AI
-- Tags: #AI #系統設計 #AI agent
+- Tags: #AI #AI agent #系統設計
 
 > 一個 AI agent 做不好時，增加 agent 不一定能解決問題。從一次被獨立審查推翻的系統設計，整理什麼工作適合交給第二個 agent，以及拆分任務時要注意的依賴與共用資料。
 

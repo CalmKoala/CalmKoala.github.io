@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/background-ai-agent-tasks/
 - Date: 2026-09-05
 - Categories: 學習筆記 / AI
-- Tags: #AI #工作流程 #AI agent
+- Tags: #AI #AI agent #工作流程
 
 > 讓 AI agent 在背景執行，可以省下等待時間，但任務還得經得起沒人在場。從一次多角色討論的實作，整理我判斷背景任務的四個條件。
 

@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/google-sheets-as-database/
 - Date: 2026-09-26
 - Categories: 學習筆記 / 開發
-- Tags: #資料庫 #Side Project
+- Tags: #Side Project #資料庫
 
 > 從檔案、試算表到資料庫，替自己的小工具選個合適的存法。
 
