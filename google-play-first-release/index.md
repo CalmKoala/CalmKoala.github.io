@@ -3,7 +3,7 @@
 - URL: https://blog.pingchun.me/google-play-first-release/
 - Date: 2026-08-29
 - Categories: 學習筆記 / 開發
-- Tags: #Side Project #CI/CD #Android
+- Tags: #CI/CD #Side Project #Android
 
 > LilyScore 上架後，我把第一次發布會碰到的簽章、商店資料、測試軌與自動發版照順序整理，留一份下一個 App 能直接跟著做的操作筆記。
 
