@@ -174,7 +174,7 @@
       
         <div class="ck-article-series-line">
           收錄於系列：<a href="/series/#series-b5c9fc19">讓 AI 打殺戮尖塔 2</a>
-          <span class="ck-mono">（2 / 3）</span>
+          <span class="ck-mono">（2 / 4）</span>
         </div>
       
     </header>
@@ -191,7 +191,7 @@
     
 
     <div class="post-body ck-prose">
-      <details class="series-nav series-nav-top"><summary class="series-nav-summary"><span class="series-nav-badge">系列</span><span class="series-nav-title">讓 AI 打殺戮尖塔 2</span><span class="series-nav-progress">第 2 / 3 篇</span><span class="series-nav-toggle">展開目錄</span></summary><div class="series-nav-body"><ol class="series-nav-list"><li><a href="/slay-the-spire-2-ai-a10/">讓 AI 打通殺戮尖塔 2，60 局贏 4 局</a></li><li class="is-current"><strong>排序模型會挑，但不會算</strong><span class="series-current-tag">本篇</span></li><li><a href="/sts2-ai-experiment-pitfalls/">沒有報錯的實驗最難抓</a></li></ol><p class="series-nav-all"><a href="/series/#series-b5c9fc19">查看所有系列文章 →</a></p></div></details><p>看到 TypeSafe AI 的排序模型 Jev 時，我很好奇它拿來做遊戲決策到底可不可行。它不像通用 LLM 會長篇推理，而是給狀態和幾個選項、直接回傳每個選項的機率，速度快、介面也單純。問題是這種「單題打分」的模型在複雜流程裡能扛到哪一步，通常要先實測一輪才知道。</p>
+      <details class="series-nav series-nav-top"><summary class="series-nav-summary"><span class="series-nav-badge">系列</span><span class="series-nav-title">讓 AI 打殺戮尖塔 2</span><span class="series-nav-progress">第 2 / 4 篇</span><span class="series-nav-toggle">展開目錄</span></summary><div class="series-nav-body"><ol class="series-nav-list"><li><a href="/slay-the-spire-2-ai-a10/">讓 AI 打通殺戮尖塔 2，60 局贏 4 局</a></li><li class="is-current"><strong>排序模型會挑，但不會算</strong><span class="series-current-tag">本篇</span></li><li><a href="/sts2-ai-experiment-pitfalls/">沒有報錯的實驗最難抓</a></li><li><a href="/sts2-ai-prompt-iteration/">Prompt 怎麼一版一版改</a></li></ol><p class="series-nav-all"><a href="/series/#series-b5c9fc19">查看所有系列文章 →</a></p></div></details><p>看到 TypeSafe AI 的排序模型 Jev 時，我很好奇它拿來做遊戲決策到底可不可行。它不像通用 LLM 會長篇推理，而是給狀態和幾個選項、直接回傳每個選項的機率，速度快、介面也單純。問題是這種「單題打分」的模型在複雜流程裡能扛到哪一步，通常要先實測一輪才知道。</p>
 <p>我在 2026 年 10 月底拿《殺戮尖塔 2》做了一輪測試。<a href="/slay-the-spire-2-ai-a10/">第一篇</a>講過結果，Jev 加上自己寫的規劃器（會模擬後續出牌的程式）打進階 10（Ascension 10，下稱 A10），72 局一局都沒贏。這篇回頭單獨看 Jev 本身，它在這個遊戲裡適合做哪些決定、哪些不行。</p>
 <span id="more"></span>
 
@@ -266,7 +266,7 @@
 <p>呼叫次數也剛好反映問題的重心。在這批 12 局裡，選牌每局平均不到十次；全部戰鬥每局要五百多次，真正拉開差距的正是這幾百次需要往後推演的決策。規劃器為什麼打不好那幾百次，留到系列最後一篇講。</p>
 <hr>
 <p>繞了一大圈，Jev 在這批題目裡跟原局最合拍的，是在營火前面決定要不要睡覺。排序模型確實有它合適的位置，只是可行範圍比我一開始預想的小很多。</p>
-<nav class="series-nav series-nav-footer" aria-label="系列文章導覽"><div class="series-nav-footer-head"><a href="/series/#series-b5c9fc19">讓 AI 打殺戮尖塔 2</a><span>第 2 / 3 篇</span></div><div class="series-nav-cards"><a class="series-nav-card series-nav-prev" href="/slay-the-spire-2-ai-a10/"><span class="series-nav-dir">← 上一篇</span><span class="series-nav-card-title">讓 AI 打通殺戮尖塔 2，60 局贏 4 局</span></a><a class="series-nav-card series-nav-next" href="/sts2-ai-experiment-pitfalls/"><span class="series-nav-dir">下一篇 →</span><span class="series-nav-card-title">沒有報錯的實驗最難抓</span></a></div></nav><section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/tessa/"><span class="related-post-title">tessa：純 markdown 的 AI 多角色協作框架</span><span class="related-post-meta">AI · 2026-05-07</span></a></li><li><a class="related-post-card" href="/background-ai-agent-tasks/"><span class="related-post-title">哪些工作該交給背景 AI agent？</span><span class="related-post-meta">AI · 2026-09-05</span></a></li><li><a class="related-post-card" href="/when-multi-agent-works/"><span class="related-post-title">一個 AI agent 做不好，多開幾個就會比較好嗎？</span><span class="related-post-meta">AI · 2026-08-15</span></a></li></ul></section>
+<nav class="series-nav series-nav-footer" aria-label="系列文章導覽"><div class="series-nav-footer-head"><a href="/series/#series-b5c9fc19">讓 AI 打殺戮尖塔 2</a><span>第 2 / 4 篇</span></div><div class="series-nav-cards"><a class="series-nav-card series-nav-prev" href="/slay-the-spire-2-ai-a10/"><span class="series-nav-dir">← 上一篇</span><span class="series-nav-card-title">讓 AI 打通殺戮尖塔 2，60 局贏 4 局</span></a><a class="series-nav-card series-nav-next" href="/sts2-ai-experiment-pitfalls/"><span class="series-nav-dir">下一篇 →</span><span class="series-nav-card-title">沒有報錯的實驗最難抓</span></a></div></nav><section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/tessa/"><span class="related-post-title">tessa：純 markdown 的 AI 多角色協作框架</span><span class="related-post-meta">AI · 2026-05-07</span></a></li><li><a class="related-post-card" href="/background-ai-agent-tasks/"><span class="related-post-title">哪些工作該交給背景 AI agent？</span><span class="related-post-meta">AI · 2026-09-05</span></a></li><li><a class="related-post-card" href="/when-multi-agent-works/"><span class="related-post-title">一個 AI agent 做不好，多開幾個就會比較好嗎？</span><span class="related-post-meta">AI · 2026-08-15</span></a></li></ul></section>
     </div>
 
     <footer class="post-footer ck-article-footer">

@@ -1,0 +1,235 @@
+
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const enable = true;
+        const def = "auto";
+        let t = def === 'dark' ? 'dark' : 'light';
+        if (enable) {
+          const saved = localStorage.getItem('ck-theme');
+          if (saved === 'dark' || saved === 'light') t = saved;
+          else if (def === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  
+  <title>標籤：#Side Project | CalmKoala</title>
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
+  <meta name="keywords" content="backend, software, 後端, AI, AI agent, LLM, 系統設計, 自動化, Side Project">
+  
+  
+  <meta name="follow.it-verification-code" content="K1Pl2yAYjgGPDb8P5tUf">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="mask-icon" href="/images/koala-mono.svg" color="#2a645b">
+  <link rel="alternate" type="application/atom+xml" title="CalmKoala" href="/atom.xml">
+  
+  <link rel="canonical" href="https://blog.pingchun.me/tags/Side-Project/page/2/">
+  
+  
+    <meta name="description" content="後端工程師｜寫程式學習筆記，以及 AI 工具、框架的觀察">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CalmKoala">
+<meta property="og:url" content="https://blog.pingchun.me/tags/Side-Project/page/2/">
+<meta property="og:site_name" content="CalmKoala">
+<meta property="og:description" content="後端工程師｜寫程式學習筆記，以及 AI 工具、框架的觀察">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.pingchun.me/images/og-image.png">
+<meta property="article:author" content="PingChun">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="AI agent">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="Side Project">
+<meta property="article:tag" content="backend">
+<meta property="article:tag" content="software">
+<meta property="article:tag" content="後端">
+<meta property="article:tag" content="系統設計">
+<meta property="article:tag" content="自動化">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.pingchun.me/images/og-image.png">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CalmKoala","item":"https://blog.pingchun.me/"},{"@type":"ListItem","position":2,"name":"#Side Project","item":"https://blog.pingchun.me/tags/Side-Project/page/2/index.html"}]}</script>
+  
+  <link rel="stylesheet" href="/css/calmkoala.css">
+  
+  <style>:root{--ck-font-size:16px;--ck-prose-size:1.02rem;--ck-line-height:1.85;--ck-shell-width:1120px;--ck-article-width:740px}</style>
+  
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="ck-exturl">
+  
+
+  
+<header class="ck-header">
+  <div class="ck-header-inner">
+    <div class="ck-brand-group">
+      <a class="ck-brand" href="/">
+        
+          <img class="ck-brand-avatar" src="/images/avatar.svg" alt="CalmKoala" width="32" height="32">
+        
+        <span class="ck-brand-name">CalmKoala</span>
+      </a>
+      
+        <span class="ck-brand-sep" aria-hidden="true">/</span>
+        <span class="ck-brand-sub">One is never too old to learn</span>
+      
+    </div>
+
+    <div class="ck-header-right">
+      <nav class="ck-nav" aria-label="主導覽">
+        
+          <a class="ck-nav-link" href="/">文章</a>
+        
+          <a class="ck-nav-link" href="/series/">系列</a>
+        
+          <a class="ck-nav-link is-active" href="/archives/">歸檔</a>
+        
+          <a class="ck-nav-link" href="/about/">關於</a>
+        
+      </nav>
+
+      <div class="ck-header-actions">
+        
+        <button type="button" class="ck-tool-btn" id="ck-search-btn" aria-label="搜尋文章" title="搜尋文章 (⌘K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        
+
+        
+        <button type="button" class="ck-tool-btn" id="ck-theme-toggle" aria-label="切換深淺色模式" title="切換深淺色模式">
+          <svg class="ck-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ck-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        
+
+        <button type="button" class="ck-tool-btn ck-menu-toggle" id="ck-menu-toggle" aria-label="開啟選單" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="ck-masthead-rule" aria-hidden="true"></div>
+
+  <nav class="ck-mobile-nav" id="ck-mobile-nav" hidden aria-label="手機導覽">
+    
+      <a class="ck-mobile-nav-link" href="/">文章</a>
+    
+      <a class="ck-mobile-nav-link" href="/series/">系列</a>
+    
+      <a class="ck-mobile-nav-link is-active" href="/archives/">歸檔</a>
+    
+      <a class="ck-mobile-nav-link" href="/about/">關於</a>
+    
+  </nav>
+</header>
+
+  <main class="ck-main">
+    
+<div class="ck-page-shell">
+  <header class="ck-page-header">
+    <div class="ck-page-kicker ck-mono">標籤</div>
+    <h1 class="ck-page-title">#Side Project</h1>
+  </header>
+
+  
+
+  <div class="ck-archive-groups">
+    
+      <section class="ck-archive-year" id="year-2026" data-year="2026">
+        <h2 class="ck-archive-year-title ck-mono">2026</h2>
+        <ul class="ck-archive-list">
+          
+            <li data-cat="個人專案">
+              <a class="ck-archive-row" href="/tessa/">
+                <time class="ck-archive-date ck-mono" datetime="2026-05-07">05-07</time>
+                <span class="ck-archive-title">tessa：純 markdown 的 AI 多角色協作框架</span>
+                <span class="ck-archive-cat">個人專案</span>
+              </a>
+            </li>
+          
+        </ul>
+      </section>
+    
+  </div>
+
+  
+  <nav class="ck-pagination" aria-label="分頁導覽">
+    <a class="extend prev" rel="prev" href="/tags/Side-Project/">← 較新文章</a><a class="page-number" href="/tags/Side-Project/">1</a><span class="page-number current">2</span>
+  </nav>
+  
+</div>
+
+  </main>
+  
+<footer class="ck-footer">
+  <div class="ck-footer-inner">
+    <p class="ck-footer-copy">© 2023–2026 PingChun · CalmKoala</p>
+    
+    <div class="ck-footer-links">
+      
+        <a href="https://www.threads.net/@ping_chun_chung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>Threads</a>
+      
+        <a href="https://github.com/PingChunChung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>GitHub</a>
+      
+        <a href="/rss/">RSS</a>
+      
+    </div>
+    
+  </div>
+</footer>
+
+
+  
+  <button type="button" class="ck-back2top" id="ck-back2top" aria-label="回到頂部" title="回到頂部">
+    <span aria-hidden="true">↑</span>
+    <span class="ck-back2top-pct ck-mono" id="ck-back2top-pct">0%</span>
+  </button>
+  
+
+  
+  <div class="ck-search-modal" id="ck-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜尋文章">
+    <div class="ck-search-backdrop" data-close-search></div>
+    <div class="ck-search-panel">
+      <div class="ck-search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ck-search-input" type="search" placeholder="搜尋標題、#標籤、分類或內文（支援多關鍵字）…" autocomplete="off">
+        <button type="button" class="ck-search-esc" data-close-search>ESC</button>
+      </div>
+      <div id="ck-search-results" class="ck-search-results">
+        <p class="ck-search-hint">輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）</p>
+      </div>
+    </div>
+  </div>
+  
+
+  
+  <div class="ck-lightbox" id="ck-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <img id="ck-lightbox-img" src="" alt="">
+  </div>
+  
+
+  <script id="ck-config" type="application/json">{"searchPath":"/search.xml","searchHint":"輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）","searchEmpty":"找不到符合的文章","codeCopy":true,"codeCopyLabel":"複製","codeCopiedLabel":"已複製 ✓","codeLanguage":true,"codeFold":true,"codeFoldHeight":500,"codeFoldLabel":"展開程式碼","headingAnchor":true,"outdatedEnable":true,"outdatedDays":365,"outdatedPrefix":"本文最後更新於 ","outdatedSuffix":"，部分工具版本或操作步驟可能已有變動。","imageZoom":true,"imageCaption":true,"readingProgress":true,"shareCopiedLabel":"已複製連結 ✓","shareMdCopiedLabel":"已複製 Markdown ✓","back2top":true,"back2topPercent":true,"mermaidEnable":true,"mermaidCdn":"https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs","mermaidThemeLight":"neutral","mermaidThemeDark":"dark","panguEnable":true,"panguCdn":"https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js","quicklinkEnable":false,"quicklinkCdn":"https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js","quicklinkDelay":true,"quicklinkTimeout":3000,"announcementKey":"","darkModeEnable":true,"darkModeDefault":"auto"}</script>
+  <script defer src="/js/calmkoala.js"></script>
+  
+  
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3427004e767c4897aaca21b358ef1dc2"}'></script>
+  
+  
+  
+  
+  
+  
+</body>
+</html>

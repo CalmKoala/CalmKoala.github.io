@@ -1,0 +1,432 @@
+
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const enable = true;
+        const def = "auto";
+        let t = def === 'dark' ? 'dark' : 'light';
+        if (enable) {
+          const saved = localStorage.getItem('ck-theme');
+          if (saved === 'dark' || saved === 'light') t = saved;
+          else if (def === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  
+  <title>Prompt 怎麼一版一版改 | CalmKoala</title>
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
+  <meta name="keywords" content="AI, Side Project, LLM">
+  
+  
+  <meta name="follow.it-verification-code" content="K1Pl2yAYjgGPDb8P5tUf">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="mask-icon" href="/images/koala-mono.svg" color="#2a645b">
+  <link rel="alternate" type="application/atom+xml" title="CalmKoala" href="/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="/sts2-ai-prompt-iteration/index.md">
+  
+  <link rel="canonical" href="https://blog.pingchun.me/sts2-ai-prompt-iteration/">
+  
+  
+    <meta name="description" content="Codex 親手打《殺戮尖塔 2》時讀的 prompt，怎麼從輸掉的局整理出規則，再交給 Codex 每 8 局自己改寫一次，以及改完之後怎麼判斷有沒有用。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prompt 怎麼一版一版改">
+<meta property="og:url" content="https://blog.pingchun.me/sts2-ai-prompt-iteration/">
+<meta property="og:site_name" content="CalmKoala">
+<meta property="og:description" content="Codex 親手打《殺戮尖塔 2》時讀的 prompt，怎麼從輸掉的局整理出規則，再交給 Codex 每 8 局自己改寫一次，以及改完之後怎麼判斷有沒有用。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.pingchun.me/og/sts2-ai-prompt-iteration.png">
+<meta property="article:published_time" content="2026-12-04T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-04T00:00:00.000Z">
+<meta property="article:author" content="PingChun">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="Side Project">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.pingchun.me/og/sts2-ai-prompt-iteration.png">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Prompt 怎麼一版一版改","url":"https://blog.pingchun.me/sts2-ai-prompt-iteration/","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.pingchun.me/sts2-ai-prompt-iteration/"},"description":"Codex 親手打《殺戮尖塔 2》時讀的 prompt，怎麼從輸掉的局整理出規則，再交給 Codex 每 8 局自己改寫一次，以及改完之後怎麼判斷有沒有用。","datePublished":"2026-12-04T00:00:00.000Z","dateModified":"2026-12-04T00:00:00.000Z","author":{"@type":"Person","name":"PingChun","url":"https://blog.pingchun.me/"},"publisher":{"@type":"Organization","name":"CalmKoala"},"image":"https://blog.pingchun.me/og/sts2-ai-prompt-iteration.png","keywords":["AI","Side Project","LLM"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CalmKoala","item":"https://blog.pingchun.me/"},{"@type":"ListItem","position":2,"name":"學習筆記","item":"https://blog.pingchun.me/categories/study-notes/"},{"@type":"ListItem","position":3,"name":"Prompt 怎麼一版一版改","item":"https://blog.pingchun.me/sts2-ai-prompt-iteration/"}]}</script>
+  
+  <link rel="stylesheet" href="/css/calmkoala.css">
+  
+  <style>:root{--ck-font-size:16px;--ck-prose-size:1.02rem;--ck-line-height:1.85;--ck-shell-width:1120px;--ck-article-width:740px}</style>
+  
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="ck-exturl">
+  
+
+  
+<header class="ck-header">
+  <div class="ck-header-inner">
+    <div class="ck-brand-group">
+      <a class="ck-brand" href="/">
+        
+          <img class="ck-brand-avatar" src="/images/avatar.svg" alt="CalmKoala" width="32" height="32">
+        
+        <span class="ck-brand-name">CalmKoala</span>
+      </a>
+      
+        <span class="ck-brand-sep" aria-hidden="true">/</span>
+        <span class="ck-brand-sub">One is never too old to learn</span>
+      
+    </div>
+
+    <div class="ck-header-right">
+      <nav class="ck-nav" aria-label="主導覽">
+        
+          <a class="ck-nav-link" href="/">文章</a>
+        
+          <a class="ck-nav-link" href="/series/">系列</a>
+        
+          <a class="ck-nav-link" href="/archives/">歸檔</a>
+        
+          <a class="ck-nav-link" href="/about/">關於</a>
+        
+      </nav>
+
+      <div class="ck-header-actions">
+        
+        <button type="button" class="ck-tool-btn" id="ck-search-btn" aria-label="搜尋文章" title="搜尋文章 (⌘K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        
+
+        
+        <button type="button" class="ck-tool-btn" id="ck-theme-toggle" aria-label="切換深淺色模式" title="切換深淺色模式">
+          <svg class="ck-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ck-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        
+
+        <button type="button" class="ck-tool-btn ck-menu-toggle" id="ck-menu-toggle" aria-label="開啟選單" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="ck-masthead-rule" aria-hidden="true"></div>
+
+  <nav class="ck-mobile-nav" id="ck-mobile-nav" hidden aria-label="手機導覽">
+    
+      <a class="ck-mobile-nav-link" href="/">文章</a>
+    
+      <a class="ck-mobile-nav-link" href="/series/">系列</a>
+    
+      <a class="ck-mobile-nav-link" href="/archives/">歸檔</a>
+    
+      <a class="ck-mobile-nav-link" href="/about/">關於</a>
+    
+  </nav>
+</header>
+
+  <main class="ck-main">
+    
+
+<div class="ck-reading-progress" id="ck-reading-progress" aria-hidden="true"></div>
+
+
+<div class="ck-article-shell has-toc">
+  <article class="ck-article post-block">
+    
+    <div class="ck-breadcrumb">
+      <a href="/">← 文章列表</a>
+      
+        <span class="ck-dot">/</span>
+        
+          
+          <a href="/categories/study-notes/">學習筆記</a>
+        
+          <span class="ck-dot">›</span>
+          <a href="/categories/study-notes/AI/">AI</a>
+        
+      
+      
+    </div>
+    
+
+    <header class="ck-article-header">
+      <div class="ck-article-meta">
+        <time class="ck-mono" datetime="2026-12-04">2026-12-04</time>
+        
+        
+          <span class="ck-dot">·</span>
+          <span>3.9k 字</span>
+        
+        
+      </div>
+      <h1 class="ck-article-title">Prompt 怎麼一版一版改</h1>
+      
+      
+        <div class="ck-article-series-line">
+          收錄於系列：<a href="/series/#series-b5c9fc19">讓 AI 打殺戮尖塔 2</a>
+          <span class="ck-mono">（4 / 4）</span>
+        </div>
+      
+    </header>
+
+    
+    <div class="ck-outdated-notice" id="ck-outdated-notice" data-outdated-date="2026-12-04" hidden></div>
+    
+
+    
+    <details class="ck-toc-mobile">
+      <summary>本頁目錄</summary>
+      <div class="ck-toc-mobile-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Codex-%E6%89%93%E7%89%8C%E6%99%82%E8%AE%80%E7%9A%84-prompt"><span class="toc-text">Codex 打牌時讀的 prompt</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E6%A2%9D%E7%A1%AC%E8%A6%8F%E5%89%87%E5%BE%9E%E5%89%8D%E4%BA%94%E5%B1%80%E7%9A%84%E6%AD%BB%E5%9B%A0%E4%BE%86"><span class="toc-text">8 條硬規則從前五局的死因來</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E5%B9%95%E9%9B%99-Boss-%E6%AA%A2%E6%9F%A5"><span class="toc-text">第三幕雙 Boss 檢查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%99%E8%A8%93%E8%BF%B4%E5%9C%88%EF%BC%8C%E6%AF%8F-8-%E5%B1%80%E6%95%B4%E7%90%86%E4%B8%80%E6%AC%A1"><span class="toc-text">教訓迴圈，每 8 局整理一次</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%94%B9%E7%89%88%E5%BE%8C%E9%80%A3%E6%95%97%E7%9A%84%E5%88%A4%E8%AE%80"><span class="toc-text">改版後連敗的判讀</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%A6%E5%A4%96%E5%85%A9%E5%A0%B4%E5%8B%9D%E5%B1%80%E7%9A%84%E5%9B%9E%E6%94%BE"><span class="toc-text">另外兩場勝局的回放</span></a></li></ol></div>
+    </details>
+    
+
+    <div class="post-body ck-prose">
+      <details class="series-nav series-nav-top"><summary class="series-nav-summary"><span class="series-nav-badge">系列</span><span class="series-nav-title">讓 AI 打殺戮尖塔 2</span><span class="series-nav-progress">第 4 / 4 篇</span><span class="series-nav-toggle">展開目錄</span></summary><div class="series-nav-body"><ol class="series-nav-list"><li><a href="/slay-the-spire-2-ai-a10/">讓 AI 打通殺戮尖塔 2，60 局贏 4 局</a></li><li><a href="/sts2-ai-ranking-model/">排序模型會挑，但不會算</a></li><li><a href="/sts2-ai-experiment-pitfalls/">沒有報錯的實驗最難抓</a></li><li class="is-current"><strong>Prompt 怎麼一版一版改</strong><span class="series-current-tag">本篇</span></li></ol><p class="series-nav-all"><a href="/series/#series-b5c9fc19">查看所有系列文章 →</a></p></div></details><p>LLM 做錯一次，你在 prompt 裡補一句「不要這樣」；下次錯在別的地方，再補一句。補到後來 prompt 越來越長，哪幾句真的有用、哪幾句只是寫了心安，自己也說不上來。</p>
+<p>2026 年 10 月底，我讓 Codex（OpenAI 的 AI agent）親手打《殺戮尖塔 2》的進階 10（Ascension 10，下稱 A10），60 局贏了 4 局，整個過程在<a href="/slay-the-spire-2-ai-a10/">第一篇</a>寫過。那 60 局中間，它讀的說明檔（也就是 prompt）大改過四次。這篇整理那份說明檔怎麼從輸掉的局長出來、後來怎麼交給 Codex 自己改，以及改完一直沒贏的時候，我怎麼判斷要不要改回去 <del>結論是判斷不了</del>。</p>
+<span id="more"></span>
+
+<h2 id="Codex-打牌時讀的-prompt"><a href="#Codex-打牌時讀的-prompt" class="headerlink" title="Codex 打牌時讀的 prompt"></a>Codex 打牌時讀的 prompt</h2><p>每一局開打前，Codex 會拿到一份說明檔。前半是操作方式。遊戲跑在沒有畫面的環境裡，每次需要做決定，系統會產生一份答題檔，寫著手牌、能量、敵人血量和意圖，Codex 讀完之後用指令回答，附一句簡短理由。每個決定有 15 分鐘時限，超時就由規則或規劃器代打。</p>
+<p>後半是打法。說明檔要求它開局先讀一份教訓檔，再自己記本局筆記，寫下流派計畫、牌組缺口和 Boss 是誰。一局要做好幾百個決定，對話紀錄太長會被壓縮，所以說明檔另外交代，壓縮之後先重讀筆記和說明檔。打完之後，它要在筆記最後寫結果和檢討，這份檢討後來就成了改版的原料。</p>
+<h2 id="8-條硬規則從前五局的死因來"><a href="#8-條硬規則從前五局的死因來" class="headerlink" title="8 條硬規則從前五局的死因來"></a>8 條硬規則從前五局的死因來</h2><p>最早幾局，說明檔裡是直接貼上一局的檢討，寫的是那一局怎麼死的，還沒整理成規則。前五局 A10 全輸（四局 Codex 打、一局是我用另一個 AI 打的），死因整理成教訓檔之後，共同點很明顯，到死的時候牌組裡還有 9～10 張基本牌、幾乎沒升級，刪牌和升級一直被「多拿一張牌」和「回血」排擠掉。於是說明檔多了一節硬規則，標題直接寫「前五局都死在同一個問題上，這局必須照做」，真的要違反，得先在筆記寫下原因。下表的卡牌和怪物名稱照遊戲的官方簡中譯名寫。</p>
+<table>
+<thead>
+<tr>
+<th>規則</th>
+<th>從哪一局來</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刪牌優先：每家商店先刪一張基本牌</td>
+<td>6013 死在第一幕 Boss 時還有 10 張基本打击和防御，536 金沒花出去；6017 三次商店都沒刪牌</td>
+</tr>
+<tr>
+<td>少拿牌：只拿打 Boss 用得到的牌</td>
+<td>6017 拿了很多一般攻擊和小幅改善的牌，核心和防禦遲遲沒到手</td>
+</tr>
+<tr>
+<td>升級：血量 ≥ 60% 且下一個節點不是 Boss，就升級、不回血</td>
+<td>6013、6015 到死都只升級過一張牌，休息點幾乎全拿去回血</td>
+</tr>
+<tr>
+<td>精英門檻：血量 ≥ 60%，還要有一瓶能保命或爆發的藥水</td>
+<td>6018 藥水在前兩場用完，空手進第 9 層的精英旧日雕像，它醒來後每回合單發 25，擋不住</td>
+</tr>
+<tr>
+<td>不賭命：敵人這回合總傷害 ≥ 目前血量 − 10，就先擋</td>
+<td>6013 剩 18 血時換高輸出、掉到 5 血，兩回合後死在乐加维林族母手上，推算 Boss 只剩 6 血</td>
+</tr>
+<tr>
+<td>不花冤枉錢：要付錢、效果又不明的事件不選</td>
+<td>6015 在事件水晶球花了 68 金，下一家商店就買不起 76 金的灵动步法</td>
+</tr>
+<tr>
+<td>藥水：用之前讀清楚效果</td>
+<td>6017 在棄牌堆是空的時候喝液态记忆；技能药水給的「萎靡」是會吃光全部能量的牌，它沒看清楚照樣打出去</td>
+</tr>
+<tr>
+<td>多隻敵人：先殺會成長或會叫小怪的</td>
+<td>6016 毛绒伏地虫每次加 7 力量，跟缩小甲虫一起把人磨死在第 6 層</td>
+</tr>
+</tbody></table>
+<p>規則本身寫得很短，例如第 5 條的原文：</p>
+<blockquote>
+<p><strong>不賭命</strong>：每回合先算敵人這回合總傷害。總傷害 ≥ 目前血量 − 10 時，先擋到安全，除非這回合能確定打死所有會攻擊的敵人。</p>
+</blockquote>
+<p>幾局反覆出現的問題整理成這 8 條，其中幾條訂了寫死的數字門檻。帶著這 8 條開打的第一批裡，6019 打通了，這是第一次 A10 通關；同一版後來又在 6052 贏了一局。60 局裡從頭到尾都用這一版的有 27 局，贏 2 局。</p>
+<h2 id="第三幕雙-Boss-檢查"><a href="#第三幕雙-Boss-檢查" class="headerlink" title="第三幕雙 Boss 檢查"></a>第三幕雙 Boss 檢查</h2><p>8 條規則是從前兩幕的死因整理出來的。打到最後一關的局多起來之後，我請 Codex 把 9 局打到第 48 層的對局（2 勝 7 敗）拿出來分析。分析的結論很保守，7 個敗局進第 48 層時血量都有八成七以上，所以入場血量不能單獨解釋輸贏；比較一致的是持續輸出和防禦沒有同時跟上兩隻 Boss 的機制，或是第一隻打完，剩下的資源不夠打第二隻。這 9 局裡碰到永世沙漏的 4 局都沒打完兩隻，其中 6069 打倒了永世沙漏、只剩 5 血，接著死在实验体。</p>
+<p>分析整理成 10 條第三幕的檢查，例如一進第三幕就先寫下兩隻 Boss 各靠什麼輸出和防禦、每次結束回合前先算自己回合末的「凋萎」（回合結束會扣血的效果）傷害、永世沙漏每出第 6 張牌就會塞一張凋萎。這一段加進說明檔之後，整份是 60 行。</p>
+<p>加上去的時候有 4 局正在打，我把段落也塞進它們的說明檔。其中 6076 和 6077 後來都贏了，6077 還是第一次碰到永世沙漏、兩隻都打完的一局。聽起來很像段落有效，但時間點對不上。段落塞進去時，6076 在第 17 層、6077 在第 11 層，兩局的執行紀錄都只在開局讀過說明檔，我找不到它們之後重讀的紀錄。反過來看，用原始 8 條加這一段開局、還沒經過後面批次改寫的 16 局，一局都沒贏。</p>
+<div class="note info no-icon"><p>每局用的是哪一版說明檔，是用每局開打時複製下來的說明檔，加上檔案修改時間逐局對出來的。只看「第幾局之後改了版」很容易對錯，像 6076、6077 就是開局之後才拿到新段落。資料截至 2026-10-31，遊戲版本 v0.107.1。</p>
+</div>
+
+<h2 id="教訓迴圈，每-8-局整理一次"><a href="#教訓迴圈，每-8-局整理一次" class="headerlink" title="教訓迴圈，每 8 局整理一次"></a>教訓迴圈，每 8 局整理一次</h2><p>一直手動改說明檔很累，我後來把它做成一個迴圈。一支小程式盯著對局，累積到至少 8 局還沒檢討過的完賽局，就叫一個 Codex（推理強度 xhigh）讀這幾局的筆記檢討和關鍵決策，合併回說明檔和教訓檔，再寫一份批次報告。改之前它會先備份舊檔，所以新舊版本的差異（diff）都留著。之後新開的局就直接讀新版。</p>
+<pre class="mermaid-block"><code class="mermaid">graph TD
+    A[Codex 打完一局] --&gt; B[筆記最後寫檢討]
+    B --&gt; C{累積 8 局以上}
+    C --&gt;|還沒| A
+    C --&gt;|到了| D[另一個 Codex 讀檢討和關鍵決策]
+    D --&gt; E[備份舊檔&lt;br&#x2F;&gt;合併進說明檔與教訓檔]
+    E --&gt; F[批次報告與 diff 留給我看]
+    E --&gt; G[新開的局讀新版]
+    G --&gt; A</code></pre>
+
+<p>給它的規則有幾條是刻意的。重複出現才算模式，同一類至少 2 局，或只有 1 局但有遊戲機制的證據、代價又很大；這只是收錄標準，規則有沒有效還要另外驗證。合併優先，同類條文合成一條，過時的刪掉，說明檔不要超過約 110 行。每條規則附一句依據，寫是哪幾局；樣本小就標「待驗證」。批次報告裡還要列出沒有採用的觀察和原因，這樣看 diff 時，至少知道它丟掉了什麼。</p>
+<p>第 1 批讀了 15 局，含 6076、6077 兩勝，改動最大。它把 8 條寫死的門檻改成缺口檢查，理由寫得很具體。6079 第一幕就刪了 4 張牌，還是死在第一幕 Boss；6076 買不起刪牌、改買防禦，最後通關；6077 牌組 33 張也贏了。數字達標不保證安全，超標也不一定會輸，所以門檻降級成提醒。第 3 條升級規則就從「血量 ≥ 60% 且下一個節點不是 Boss 就升級」變成這樣：</p>
+<blockquote>
+<p>先估下次回血前的必打戰鬥，再比較回血與升級收益；HP≥60% 只觸發升級評估。</p>
+</blockquote>
+<p>第 2 批讀了 8 局，0 勝，4 局到第 48 層，全部輸在第一隻 Boss，又補上核心牌還沒抽到時的防線、凋萎會越疊越痛這類檢查。兩批改完，說明檔還是 60 行，教訓檔從 33 行變成 30 行，合併優先那條有做到。</p>
+<h2 id="改版後連敗的判讀"><a href="#改版後連敗的判讀" class="headerlink" title="改版後連敗的判讀"></a>改版後連敗的判讀</h2><p>第一篇提過，60 局的最後 15 局一局都沒贏。逐局對過說明檔版本之後，這個數字要再拆開。其中 6 局用的還是原始 8 條加第三幕段落，真正用改寫後版本的只有 9 局，5 局打到第 48 層，0 勝。</p>
+<p>0&#x2F;9 看起來很糟，但如果假設每局各自獨立、勝率固定，拿全部 60 局 4 勝的比例粗估，就算改寫完全沒有影響，連輸 9 局的機率也有一半左右。只看打到最後一關的局也差不多，照 25 局贏 4 局的比例，5 局全輸的機率約四成。這只是粗估，不是正式的檢定。改寫跟連敗、段落跟兩勝，目前都只能確認先後順序，還不能確認因果。</p>
+<p>要分得出來，得讓新舊兩版打同一批種子（決定地圖、卡牌這些隨機內容的編號），比較整局；只想看最後一關，就拿多個相同的第 48 層存檔，新舊兩版各打幾次。迴圈裡每局的種子都不一樣，也沒有對照組，所以它能做到的是把機制寫對，例如凋萎怎麼計數、实验体三個階段各有多少血，策略好不好只能一直標「待驗證」。第 1 批的報告自己也寫了，局部的改法能改善當下的算術，不等於證明整局能通關。</p>
+<p>第 2 批之後，我把純 Codex 的局停掉，改去跑第一篇那組拆分對照，沒多久 Codex 的週額度也燒完了。算下來 60 局裡有 25 局打到第 48 層，只贏了 4 局，最後一關到最後都是最大的牆。</p>
+<p>如果要真的驗出 prompt 改版有沒有幫助，關鍵是先固定一批種子和第 48 層存檔當考卷，每次改版新舊兩版各打一輪，只比同一題的結果。考卷不用大，重點是題目固定；局數還不夠之前，新規則一律標「待驗證」，不因為剛好贏一局就轉正。放到其他要反覆調 prompt 的專案也是一樣，先有固定測試題，改版才有得比。</p>
+<h2 id="另外兩場勝局的回放"><a href="#另外兩場勝局的回放" class="headerlink" title="另外兩場勝局的回放"></a>另外兩場勝局的回放</h2><p>4 場勝局都匯出成回放網頁，可以一層一層看 Codex 當時的選擇和記下的理由，不過戰鬥中很多步只有簡短的標記。第一篇放了 6019 和 6077，這裡補另外兩場，加上 6077 的簡中介面版：</p>
+<ul>
+<li><a href="/replays/sts2/6052.html">6052</a>：女王打 10 回合、实验体打 13 回合，結束時只剩 10&#x2F;68 血。</li>
+<li><a href="/replays/sts2/6076.html">6076</a>：最後一戰打到第 16 回合，Codex 算好五次毒觸發共 105 傷，剛好大於实验体剩下的 99 血，在敵人出手前毒死它。</li>
+<li><a href="/replays/sts2/6077-zhs.html">6077（簡中介面）</a>：說明檔寫了藥水不能在第一隻 Boss 全用光，永世沙漏第 10 回合，Codex 先在筆記寫下例外理由，再用最後一瓶火焰药水配合出牌，當回合收掉它，帶 57 血進实验体。</li>
+</ul>
+<hr>
+<p>開頭說 prompt 補到後來不知道哪句有用，這份說明檔至少每條新規則都附了出自哪幾局，只是到頭來還是不知道它到底有沒有用。</p>
+<nav class="series-nav series-nav-footer" aria-label="系列文章導覽"><div class="series-nav-footer-head"><a href="/series/#series-b5c9fc19">讓 AI 打殺戮尖塔 2</a><span>第 4 / 4 篇</span></div><div class="series-nav-cards"><a class="series-nav-card series-nav-prev" href="/sts2-ai-experiment-pitfalls/"><span class="series-nav-dir">← 上一篇</span><span class="series-nav-card-title">沒有報錯的實驗最難抓</span></a><div class="series-nav-card is-empty" aria-hidden="true"></div></div></nav><section class="related-posts" aria-label="相關文章"><p class="related-posts-title"><strong>相關文章</strong></p><ul class="related-posts-grid"><li><a class="related-post-card" href="/tessa/"><span class="related-post-title">tessa：純 markdown 的 AI 多角色協作框架</span><span class="related-post-meta">AI · 2026-05-07</span></a></li><li><a class="related-post-card" href="/background-ai-agent-tasks/"><span class="related-post-title">哪些工作該交給背景 AI agent？</span><span class="related-post-meta">AI · 2026-09-05</span></a></li><li><a class="related-post-card" href="/when-multi-agent-works/"><span class="related-post-title">一個 AI agent 做不好，多開幾個就會比較好嗎？</span><span class="related-post-meta">AI · 2026-08-15</span></a></li></ul></section>
+    </div>
+
+    <footer class="post-footer ck-article-footer">
+      
+      <div class="post-tags">
+        
+          <a href="/tags/AI/">#AI</a>
+        
+          <a href="/tags/Side-Project/">#Side Project</a>
+        
+          <a href="/tags/LLM/">#LLM</a>
+        
+      </div>
+      
+
+      
+
+      
+      <div class="post-share-bar" aria-label="分享文章">
+        
+        <a class="post-share-btn" href="https://www.threads.net/intent/post?text=Prompt%20%E6%80%8E%E9%BA%BC%E4%B8%80%E7%89%88%E4%B8%80%E7%89%88%E6%94%B9%20https%3A%2F%2Fblog.pingchun.me%2Fsts2-ai-prompt-iteration%2F" target="_blank" rel="noopener noreferrer">
+          <span>分享到 Threads</span>
+        </a>
+        
+        
+        <button type="button" class="post-share-btn post-copy-link" data-url="https://blog.pingchun.me/sts2-ai-prompt-iteration/">
+          <span>複製文章連結</span>
+        </button>
+        
+        
+        <button type="button" class="post-share-btn post-copy-md" data-md-url="/sts2-ai-prompt-iteration/index.md">
+          <span>複製 Markdown</span>
+        </button>
+        
+      </div>
+      
+
+      
+      
+<section class="ck-subscribe ck-subscribe-post" aria-label="訂閱新文章">
+  <h2 class="ck-subscribe-title">訂閱新文章</h2>
+  
+    <p class="ck-subscribe-desc">有新文章時寄信通知，不發廢信。</p>
+  
+  
+    <form class="ck-subscribe-form" action="https://api.follow.it/subscription-form/QnRQcXJsMFpkVHJtdWd5Y0Zrc0U3aXAvUFR1QTJuMnU2UGZiNUFJbGdpTW5GQUZFbGs1RWNtSmduc3RRd1Z1YitSdUc4Vzl4dlRLSVBsdVVKZXBkck5nTld0WFFjcXNJKy9CQVpYSSt4VVVseUpudDZ3Z2c2bHRlV0F5bWJFK2x8ck1MaysyUERCS1ZNY0JDODNwaDZSVTJJMXVyMC9CUHNDSjV0YWZpM2lpRT0=/8" method="post" target="_blank" rel="noopener noreferrer">
+      <input type="email" name="email" required spellcheck="false" placeholder="your@email.com" aria-label="Email">
+      <button type="submit">訂閱</button>
+    </form>
+  
+</section>
+
+
+      
+
+      
+      <nav class="post-nav" aria-label="前後篇文章">
+        <div class="post-nav-item">
+          
+        </div>
+        <div class="post-nav-item post-nav-next">
+          
+            <a href="/sts2-ai-experiment-pitfalls/" rel="next">沒有報錯的實驗最難抓 →</a>
+          
+        </div>
+      </nav>
+      
+
+      
+      <section class="ck-comments" aria-label="留言區">
+        <div class="comments giscus-container" data-giscus="{&#34;data-repo&#34;:&#34;CalmKoala/blog-comments&#34;,&#34;data-repo-id&#34;:&#34;R_kgDOSW-rXw&#34;,&#34;data-category&#34;:&#34;Announcements&#34;,&#34;data-category-id&#34;:&#34;DIC_kwDOSW-rX84DL22a&#34;,&#34;data-mapping&#34;:&#34;pathname&#34;,&#34;data-strict&#34;:&#34;1&#34;,&#34;data-reactions-enabled&#34;:&#34;1&#34;,&#34;data-emit-metadata&#34;:&#34;0&#34;,&#34;data-input-position&#34;:&#34;top&#34;,&#34;data-theme&#34;:&#34;preferred_color_scheme&#34;,&#34;data-lang&#34;:&#34;zh-TW&#34;,&#34;data-loading&#34;:&#34;lazy&#34;,&#34;crossorigin&#34;:&#34;anonymous&#34;}"></div>
+      </section>
+      
+    </footer>
+  </article>
+
+  
+  <aside class="ck-toc-aside" aria-label="本頁目錄">
+    <div class="ck-toc-sticky">
+      <div class="ck-toc-heading">本頁目錄</div>
+      <div class="ck-toc-nav" id="ck-toc-nav">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Codex-%E6%89%93%E7%89%8C%E6%99%82%E8%AE%80%E7%9A%84-prompt"><span class="toc-text">Codex 打牌時讀的 prompt</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E6%A2%9D%E7%A1%AC%E8%A6%8F%E5%89%87%E5%BE%9E%E5%89%8D%E4%BA%94%E5%B1%80%E7%9A%84%E6%AD%BB%E5%9B%A0%E4%BE%86"><span class="toc-text">8 條硬規則從前五局的死因來</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E5%B9%95%E9%9B%99-Boss-%E6%AA%A2%E6%9F%A5"><span class="toc-text">第三幕雙 Boss 檢查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%99%E8%A8%93%E8%BF%B4%E5%9C%88%EF%BC%8C%E6%AF%8F-8-%E5%B1%80%E6%95%B4%E7%90%86%E4%B8%80%E6%AC%A1"><span class="toc-text">教訓迴圈，每 8 局整理一次</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%94%B9%E7%89%88%E5%BE%8C%E9%80%A3%E6%95%97%E7%9A%84%E5%88%A4%E8%AE%80"><span class="toc-text">改版後連敗的判讀</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%A6%E5%A4%96%E5%85%A9%E5%A0%B4%E5%8B%9D%E5%B1%80%E7%9A%84%E5%9B%9E%E6%94%BE"><span class="toc-text">另外兩場勝局的回放</span></a></li></ol>
+      </div>
+    </div>
+  </aside>
+  
+</div>
+
+  </main>
+  
+<footer class="ck-footer">
+  <div class="ck-footer-inner">
+    <p class="ck-footer-copy">© 2023–2026 PingChun · CalmKoala</p>
+    
+    <div class="ck-footer-links">
+      
+        <a href="https://www.threads.net/@ping_chun_chung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>Threads</a>
+      
+        <a href="https://github.com/PingChunChung" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>GitHub</a>
+      
+        <a href="/rss/">RSS</a>
+      
+    </div>
+    
+  </div>
+</footer>
+
+
+  
+  <button type="button" class="ck-back2top" id="ck-back2top" aria-label="回到頂部" title="回到頂部">
+    <span aria-hidden="true">↑</span>
+    <span class="ck-back2top-pct ck-mono" id="ck-back2top-pct">0%</span>
+  </button>
+  
+
+  
+  <div class="ck-search-modal" id="ck-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="搜尋文章">
+    <div class="ck-search-backdrop" data-close-search></div>
+    <div class="ck-search-panel">
+      <div class="ck-search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ck-search-input" type="search" placeholder="搜尋標題、#標籤、分類或內文（支援多關鍵字）…" autocomplete="off">
+        <button type="button" class="ck-search-esc" data-close-search>ESC</button>
+      </div>
+      <div id="ck-search-results" class="ck-search-results">
+        <p class="ck-search-hint">輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）</p>
+      </div>
+    </div>
+  </div>
+  
+
+  
+  <div class="ck-lightbox" id="ck-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <img id="ck-lightbox-img" src="" alt="">
+  </div>
+  
+
+  <script id="ck-config" type="application/json">{"searchPath":"/search.xml","searchHint":"輸入多關鍵字即時搜尋全站（支援 Cmd/Ctrl + K 或 /）","searchEmpty":"找不到符合的文章","codeCopy":true,"codeCopyLabel":"複製","codeCopiedLabel":"已複製 ✓","codeLanguage":true,"codeFold":true,"codeFoldHeight":500,"codeFoldLabel":"展開程式碼","headingAnchor":true,"outdatedEnable":true,"outdatedDays":365,"outdatedPrefix":"本文最後更新於 ","outdatedSuffix":"，部分工具版本或操作步驟可能已有變動。","imageZoom":true,"imageCaption":true,"readingProgress":true,"shareCopiedLabel":"已複製連結 ✓","shareMdCopiedLabel":"已複製 Markdown ✓","back2top":true,"back2topPercent":true,"mermaidEnable":true,"mermaidCdn":"https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs","mermaidThemeLight":"neutral","mermaidThemeDark":"dark","panguEnable":true,"panguCdn":"https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js","quicklinkEnable":true,"quicklinkCdn":"https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js","quicklinkDelay":true,"quicklinkTimeout":3000,"announcementKey":"","darkModeEnable":true,"darkModeDefault":"auto"}</script>
+  <script defer src="/js/calmkoala.js"></script>
+  
+  
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3427004e767c4897aaca21b358ef1dc2"}'></script>
+  
+  
+  
+  
+  
+  
+</body>
+</html>
