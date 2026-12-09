@@ -8,6 +8,7 @@
 
 ## 所有文章
 
+- [Mod 為什麼讀得到遊戲](https://blog.pingchun.me/spire-link-mod-internals/) ([Markdown](https://blog.pingchun.me/spire-link-mod-internals/index.md)): 2026-12-09 — Spire Link 在《殺戮尖塔 2》裡開了一個本機 API。從 mod 載入、主執行緒排隊，到真遊戲重播，記下它怎麼讀狀態、送操作和驗收。
 - [規劃器會算，為什麼還是卡在 Boss？](https://blog.pingchun.me/sts2-ai-planner-boss/) ([Markdown](https://blog.pingchun.me/sts2-ai-planner-boss/index.md)): 2026-12-06 — 我寫了一個會模擬、會搜尋的戰鬥規劃器打《殺戮尖塔 2》進階 10。同一批 Boss 存檔，Codex 贏兩份，規劃器全敗。
 - [Prompt 怎麼一版一版改](https://blog.pingchun.me/sts2-ai-prompt-iteration/) ([Markdown](https://blog.pingchun.me/sts2-ai-prompt-iteration/index.md)): 2026-12-04 — Codex 親手打《殺戮尖塔 2》時讀的 prompt，怎麼從輸掉的局整理出規則，再交給 Codex 每 8 局自己改寫一次，以及改完之後怎麼判斷有沒有用。
 - [沒有報錯的實驗最難抓](https://blog.pingchun.me/sts2-ai-experiment-pitfalls/) ([Markdown](https://blog.pingchun.me/sts2-ai-experiment-pitfalls/index.md)): 2026-12-02 — 讓 AI 大量打《殺戮尖塔 2》的這段時間，有好幾批實驗事後作廢。最難抓的是照樣產出結果的那幾批，出事的是後備邏輯、重跑雜訊和一個換行字元。
